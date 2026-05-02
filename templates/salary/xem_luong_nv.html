@@ -1,0 +1,76 @@
+{% extends "base/base_employees.html" %}
+{% load static %}
+
+
+{% block title %}Thông Tin Lương - Trà Sữa Bông{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/salary/luong_nv.css' %}?v=1.0">
+{% endblock %}
+
+
+{% block content %}
+<form method="GET" class="filter-card" id="monthForm">
+   <label class="filter-label">Chọn tháng tra cứu:</label>
+   <input type="month" name="month" class="month-select" value="{{ selected_month }}" onchange="document.getElementById('monthForm').submit();">
+</form>
+
+
+<div class="salary-section">
+   <div class="ss-header">PHIẾU LƯƠNG NHÂN VIÊN</div>
+   <div class="ss-body">
+
+
+       <div class="emp-info-box">
+           <div class="eib-top">
+               <div class="eib-profile">
+                   <div>
+                       <div class="eib-name">{{ employee.full_name }}</div>
+                       <div class="eib-id">Mã NV: NV{{ employee.employee_id|stringformat:"03d" }} - {{ employee.position|default:"Nhân viên" }}</div>
+                   </div>
+               </div>
+               <div class="eib-month">Tháng {{ selected_month|date:"m/Y"|default:"này" }}</div>
+           </div>
+           <div class="eib-divider"></div>
+           <div class="eib-bottom">
+               <div>Mức lương/giờ: <strong class="rate-text">{{ employee.hourly_rate|default:"0" }}đ/giờ</strong></div>
+               <div>Tổng giờ làm: <strong>{{ total_hours|default:"0.0" }} giờ</strong></div>
+           </div>
+       </div>
+
+
+       <div class="salary-breakdown">
+           <div class="sb-title">
+               <span class="material-symbols-outlined">payments</span> Chi tiết tính lương
+           </div>
+
+
+           <div class="sb-row">
+               <span class="sb-label">Lương cơ bản (Mức lương/giờ × Tổng giờ làm)</span>
+               <span class="sb-value">{{ base_salary|default:"0" }}đ</span>
+           </div>
+           <div class="sb-row">
+               <span class="sb-label">+ Thưởng (Khen thưởng chuyên cần, năng suất...)</span>
+               <span class="sb-value text-green">+{{ total_bonus|default:"0" }}đ</span>
+           </div>
+           <div class="sb-row">
+               <span class="sb-label">- Phạt (Đi muộn, vi phạm nội quy...)</span>
+               <span class="sb-value text-red">-{{ total_penalty|default:"0" }}đ</span>
+           </div>
+
+
+           <div class="sb-divider-red"></div>
+
+
+           <div class="sb-row total">
+               <span class="sb-label">TỔNG LƯƠNG THỰC NHẬN</span>
+               <span class="sb-value text-green">{{ final_salary|default:"0" }}đ</span>
+           </div>
+       </div>
+
+
+   </div>
+</div>
+{% endblock %}
+

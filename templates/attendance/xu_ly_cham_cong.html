@@ -1,0 +1,186 @@
+{% extends "base/base_manager.html" %} 
+{% load static %}
+
+{% block title %}Trà Sữa Bông - Xử lý chấm công{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/attendance/xu_ly_cham_cong.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="attendance-page">
+    <div class="form-card">
+        <div class="form-card-title">📋 Thông tin chấm công</div>
+        <div class="steps-bar">
+            <div class="step active" id="step1"><div class="step-inner"><div class="step-num">1</div><div class="step-label">Chọn kỳ & file</div></div></div>
+            <div class="step" id="step2"><div class="step-inner"><div class="step-num">2</div><div class="step-label">Kiểm tra dữ liệu</div></div></div>
+            <div class="step" id="step3"><div class="step-inner"><div class="step-num">3</div><div class="step-label">Chốt chấm công</div></div></div>
+        </div>
+        <form method="POST" enctype="multipart/form-data" id="attendanceForm">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Từ ngày <span class="req">*</span></label>
+                    <input type="date" class="form-input" id="dateFrom" name="date_from" value="{{ default_from_date }}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Đến ngày <span class="req">*</span></label>
+                    <input type="date" class="form-input" id="dateTo" name="date_to" value="{{ default_to_date }}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nguồn dữ liệu</label>
+                    <input type="text" class="form-input" value="File Excel / CSV" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ghi chú</label>
+                    <input type="text" class="form-input" id="noteInput" name="note" placeholder="Nhập ghi chú (nếu có)">
+                </div>
+                <div class="form-group full">
+                    <label class="form-label">File chấm công <span class="req">*</span></label>
+                    <div class="upload-area vis" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-icon">📂</div>
+                        <div class="upload-text">Kéo thả file vào đây hoặc nhấn để chọn</div>
+                        <div class="upload-sub">Hỗ trợ: .xlsx, .xls, .csv — Tối đa 10 MB</div>
+                        <button class="upload-btn" type="button" onclick="event.stopPropagation();document.getElementById('fileInput').click()">Chọn file đính kèm</button>
+                    </div>
+                    <div class="file-chosen" id="fileChosen">
+                        <span>📄</span>
+                        <span class="file-chosen-name" id="fileName"></span>
+                        <button class="file-remove" type="button" onclick="removeFile()">✕</button>
+                    </div>
+                    <input type="file" id="fileInput" name="attendance_file" accept=".xlsx,.xls,.csv" style="display:none" onchange="onFileSelect(this)">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-outline" onclick="resetForm()">↺ Làm mới</button>
+                <button type="button" class="btn btn-primary" id="checkBtn" onclick="runCheck()">
+                    <span id="checkTxt">🔍 Kiểm tra dữ liệu</span>
+                    <span class="spinner"></span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="preview-section" id="previewSection">
+        <div class="preview-header">
+            <div class="preview-title">🔎 Xem trước dữ liệu chấm công</div>
+            <div class="preview-stats">
+                <div class="pstat ps-total">📋 Tổng: <strong id="cTotal">0</strong> NV</div>
+                <div class="pstat ps-ok">✅ Có công: <strong id="cOk">0</strong></div>
+                <div class="pstat ps-zero">⚠️ 0 giờ: <strong id="cZero">0</strong></div>
+            </div>
+        </div>
+        <div class="preview-toolbar">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Tìm mã NV hoặc tên..." oninput="filterTable()">
+            </div>
+            <div class="filter-btns">
+                <button class="fbtn fa" id="btnAll" onclick="setFilter('all')">Tất cả</button>
+                <button class="fbtn" id="btnZero" onclick="setFilter('zero')">⚠️ 0 giờ</button>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Mã NV</th>
+                        <th>Tên nhân viên</th>
+                        <th>Tháng xử lý</th>
+                        <th>Trạng thái</th>
+                        <th>Tổng số giờ</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="previewBody"></tbody>
+            </table>
+        </div>
+        <div class="preview-footer">
+            <div class="preview-note" id="previewNote"></div>
+            <div style="display:flex;gap:10px;">
+                <button class="btn btn-outline" onclick="closePreview()">✕ Huỷ</button>
+                <button class="btn btn-success" onclick="confirmData()">✅ Chốt chấm công</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-row">
+        <div class="history-card">
+            <div class="section-title">🕐 Lịch sử các lần xử lý gần nhất</div>
+            <div class="tl" id="historyList">
+                {% for history in attendance_history %}
+                <div class="tl-item">
+                    <div class="tl-dot"></div>
+                    <div class="tl-box">
+                        <div class="tl-time">{{ history.time|date:"H:i – d/m/Y" }}</div>
+                        <div class="tl-text">{{ history.description }}</div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="tl-item">
+                    <div class="tl-dot"></div>
+                    <div class="tl-box">
+                        <div class="tl-text">Chưa có lịch sử xử lý nào.</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="status-card">
+            <div class="section-title">📊 Thông tin trạng thái</div>
+            <div class="srow">
+                <span class="lbl">Trạng thái tháng {{ current_month }}:</span>
+                {% if current_month_status == 'pending' %}
+                    <span class="sbadge sp">⏳ Chưa xử lý</span>
+                {% else %}
+                    <span class="sbadge sd">✅ Đã chốt</span>
+                {% endif %}
+            </div>
+            <div class="srow" style="margin-top:8px">
+                <span class="lbl">Kỳ công:</span>
+                <span class="val">{{ period_start|date:"d/m" }} – {{ period_end|date:"d/m" }}</span>
+            </div>
+            <div class="srow" style="margin-top:8px">
+                <span class="lbl">Tháng {{ previous_month }}:</span>
+                <span class="sbadge sd">✅ Đã chốt</span>
+            </div>
+            <div class="swarn" id="warningBox" style="display: none;">
+                <div class="wt">⚠️ Cảnh báo</div>
+                <div class="wb" id="warningText"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+        <div class="modal-head">
+            <div class="modal-head-left">
+                <h3 id="modalTitle">Chi tiết chấm công</h3>
+                <p id="modalSub"></p>
+            </div>
+            <button class="modal-close" onclick="closeModalDirect()">✕</button>
+        </div>
+        <div class="modal-summary" id="modalSummary"></div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let employeesData = [];
+    let activeFilter = 'all';
+    let detectedMonth = '{{ current_month }}';
+    
+    // Nối URL API từ Django sang JS
+    const CHECK_URL = "{% url 'attendance:attendance_check' %}";
+    const CONFIRM_URL = "{% url 'attendance:attendance_confirm' %}";
+
+    const DETAIL_URL = "{% url 'attendance:xem_cham_cong' %}";
+</script>
+<script src="{% static 'js/attendance/xu_ly_cham_cong.js' %}"></script>
+{% endblock %}

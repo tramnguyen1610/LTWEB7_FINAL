@@ -1,0 +1,169 @@
+{% extends "base/base_manager.html" %}
+{% load static %}
+
+
+{% block title %}Thiết lập Thưởng/Phạt - Trà Sữa Bông{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/reward_penalty/thiet_lap_thuong_phat.css' %}?v=5.0">
+{% endblock %}
+
+
+{% block content %}
+<div class="reward-form-wrapper">
+   <div class="form-card-header">
+       <div class="header-left">
+           <span class="material-symbols-outlined">settings</span>
+           <h2>Thiết lập Thưởng/Phạt</h2>
+       </div>
+
+
+       <a href="{% url 'reward_penalty:reward_list' %}" class="btn-history">
+           <span class="material-symbols-outlined">history_edu</span> Xem Lịch sử Tổng
+       </a>
+   </div>
+
+
+   <form method="POST" class="form-card-main">
+       {% csrf_token %}
+
+
+       <div class="form-card-body">
+
+
+           <!-- Nhân viên -->
+           <div class="employee-target-card">
+               <div class="target-avatar">
+                   <span class="material-symbols-outlined">person</span>
+               </div>
+               <div class="target-info">
+                   <label>Nhân viên áp dụng:</label>
+                   <select name="employee" class="select-clean" required>
+                       <option value="">-- Chọn nhân viên --</option>
+                       {% for emp in employees %}
+                           <option value="{{ emp.pk }}">
+                               {{ emp.full_name }} (NV{{ emp.employee_id|stringformat:"03d" }})
+                           </option>
+                       {% endfor %}
+                   </select>
+               </div>
+           </div>
+
+
+           <!-- Loại + ngày -->
+           <div class="two-columns">
+
+
+               <div class="input-group-row">
+                   <label class="group-label">Loại hình</label>
+
+
+                   <div class="type-toggle-group">
+                       <input type="hidden" name="type" id="reward_type" value="reward">
+
+
+                       <button type="button"
+                               class="type-btn active"
+                               data-value="reward"
+                               onclick="setType(this)">
+                           <span class="material-symbols-outlined">stars</span> Reward
+                       </button>
+
+
+                       <button type="button"
+                               class="type-btn"
+                               data-value="penalty"
+                               onclick="setType(this)">
+                           <span class="material-symbols-outlined">warning</span> Penalty
+                       </button>
+                   </div>
+               </div>
+
+
+               <!-- DATE (ĐÃ FIX ID) -->
+               <div class="input-group-row">
+                   <label class="group-label">Ngày áp dụng</label>
+
+
+                   <div class="date-input-wrapper">
+                       <input type="date"
+                              name="date_applied"
+                              id="date_applied"
+                              class="input-flat"
+                              required>
+                   </div>
+               </div>
+
+
+           </div>
+
+
+           <!-- Số tiền + lý do -->
+           <div class="two-columns align-stretch">
+
+
+               <div class="input-group-row">
+                   <label class="group-label">Số tiền (VNĐ)</label>
+
+
+                   <div class="amount-input-box">
+                       <input type="number"
+                              name="amount"
+                              id="amount_input"
+                              class="input-flat amount-text"
+                              placeholder="0"
+                              step="1000"
+                              min="0"
+                              required>
+                       <span class="unit">VNĐ</span>
+                   </div>
+
+
+                   <div class="quick-amounts-row">
+                       <div class="q-btn" onclick="setQuickAmount(this, 50000)">50,000đ</div>
+                       <div class="q-btn" onclick="setQuickAmount(this, 100000)">100,000đ</div>
+                       <div class="q-btn selected" onclick="setQuickAmount(this, 200000)">200,000đ</div>
+                   </div>
+               </div>
+
+
+               <div class="input-group-row d-flex-col">
+                   <label class="group-label">Lý do cụ thể</label>
+                   <textarea name="reason"
+                             class="textarea-flat flex-grow"
+                             placeholder="Nhập chi tiết..."
+                             required></textarea>
+               </div>
+
+
+           </div>
+
+
+       </div>
+
+
+       <div class="form-card-footer">
+           <button type="button"
+                   class="btn-cancel"
+                   onclick="window.location.href='{% url 'reward_penalty:reward_list' %}'">
+               Hủy bỏ
+           </button>
+
+
+           <button type="submit" class="btn-submit">
+               <span class="material-symbols-outlined">save</span>
+               Lưu thiết lập
+           </button>
+       </div>
+
+
+   </form>
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'js/reward_penalty/thiet_lap_thuong_phat.js' %}?v=6"></script>
+{% endblock %}
+

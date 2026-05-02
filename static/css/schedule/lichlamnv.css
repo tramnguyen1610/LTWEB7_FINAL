@@ -1,0 +1,83 @@
+.employee-page {
+    padding: 20px 28px;
+}
+
+/* CARD CHÍNH */
+.main-card {
+    background: #fff;
+    border-radius: 18px;
+    border: 1px solid #E5E7EB;
+    overflow: hidden;
+}
+
+/* HEADER */
+.card-header {
+    background: #8B1A2B;
+    color: #fff;
+    text-align: center;
+    font-weight: 800;
+    padding: 16px;
+    font-size: 20px;
+}
+
+/* BODY */
+.card-body {
+    padding: 24px;
+}
+
+/* PROFILE MINI */
+.profile-box {
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.avatar-mini {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #F3F4F6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.profile-info h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.profile-info span {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+/* TITLE */
+.section-title {
+    font-weight: 800;
+    margin: 18px 0 12px;
+}
+
+/* BUTTON */
+.btn-primary {
+    background: #8B1A2B;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: #E5E7EB;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+}

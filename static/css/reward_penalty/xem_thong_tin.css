@@ -1,0 +1,166 @@
+/* static/css/salary/xem_thong_tin.css */
+
+:root {
+  --primary: #8B1A2B;
+  --primary-soft: #F3D7D7;
+  --primary-soft-2: #FFF0F0;
+  --surface-lowest: #FAF7F0;
+  --surface-high: #EDE8DB;
+  --text: #4B4B4B;
+  --text-muted: #8E8E8E;
+  --sidebar-bg: #2C3142;
+  --sidebar-soft: #384158;
+}
+
+/* --- LAYOUT CHUẨN MỰC --- */
+html, body {
+  height: 100%;
+  margin: 0; padding: 0;
+  overflow: hidden !important; /* Khóa cuộn toàn trang */
+  background-color: var(--surface-highest, #FAF7F0);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.content-area {
+  display: flex !important;
+  flex-direction: column !important;
+  height: calc(100vh - 100px) !important; /* Trừ chiều cao header/navbar */
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ── SEARCH CARD (Sạch sẽ, bo góc) ── */
+.search-card {
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  border: 1px solid var(--surface-high);
+  margin-bottom: 20px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-shrink: 0 !important;
+}
+
+/* Các ô input lọc */
+.search-card input, .search-card select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--primary-soft);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  transition: 0.2s;
+  background-color: #fff;
+}
+
+.search-card input:focus, .search-card select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(139,26,43,0.08);
+}
+
+.search-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ── TABLE CARD (Ghim header, nền kem) ── */
+.table-card {
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  border: 1px solid var(--surface-high);
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important; /* Quan trọng để cuộn bên trong card */
+}
+
+/* Vùng chứa bảng có thanh cuộn */
+.employee-table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto !important;
+  overflow-x: auto;
+  border: 1px solid var(--surface-high);
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+/* Bảng */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px; /* Chiều cao tối thiểu khi responsive */
+}
+
+/* Header bảng (Đỏ đô cố định) */
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--primary) !important;
+  color: white !important;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Thân bảng */
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--surface-high);
+  font-size: 14px;
+  color: var(--text);
+  background-color: #fff;
+}
+
+/* Row hover (Màu hồng kem nhạt) */
+tbody tr:hover td {
+  background-color: var(--primary-soft-2) !important;
+}
+
+/* Badges cho trạng thái */
+.badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+/* Thưởng (Xanh lá) vs Phạt (Đỏ) */
+.badge-thuong { color: #059669; background: #ecfdf5; }
+.badge-phat { color: #B91C1C; background: #FEE2E2; }
+
+
+/* Thao tác nút */
+.action-btns {
+  display: flex; gap: 8px; justify-content: center;
+}
+.action-btn {
+  width: 32px; height: 32px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.18s; text-decoration: none;
+}
+.btn-view { background: #F3F4F6; color: #4B5563; }
+.btn-view:hover { background: #E5E7EB; color: #1F2937; transform: scale(1.08); }
+.btn-delete { background: #FEE2E2; color: #B91C1C; }
+.btn-delete:hover { background: #FECACA; color: #991B1B; transform: scale(1.08); }
+
+/* ── PAGINATION (Nút bo góc xinh xắn) ── */
+.pagination {
+  display: flex; justify-content: center; gap: 6px; margin-top: 20px; flex-shrink: 0;
+}
+.page-btn {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--primary-soft);
+  background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.18s;
+}
+.page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.page-btn:hover { background: var(--surface-high); color: var(--text); }
+
+/* Scrollbar tùy chỉnh */
+.employee-table-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.employee-table-scroll::-webkit-scrollbar-thumb { background: rgba(139, 26, 43, 0.4); border-radius: 10px; }

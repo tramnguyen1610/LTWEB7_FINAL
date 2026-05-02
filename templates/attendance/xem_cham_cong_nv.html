@@ -1,0 +1,100 @@
+{% extends "base/base_employees.html" %}
+{% load static %}
+
+{% block title %}Chấm Công Của Tôi - Trà Sữa Bông{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/attendance/chamcong_nv.css' %}?v=1.0">
+{% endblock %}
+
+{% block content %}
+<div class="profile-block">
+    <div class="emp-info">
+        <div class="emp-avatar">{{ request.user.username|slice:":2"|upper }}</div>
+        <div class="emp-details">
+            <h2>{{ employee.full_name }}</h2>
+            <p>Mã NV: <strong>NV{{ employee.employee_id|stringformat:"03d" }}</strong> &nbsp;|&nbsp; Vị trí: {{ employee.position|default:"Nhân viên" }}</p>
+        </div>
+    </div>
+
+    <form method="GET" class="month-selector" id="monthForm">
+        <label>Tháng:</label>
+        <input type="month" name="month" class="custom-select" value="{{ selected_month }}" onchange="document.getElementById('monthForm').submit();">
+    </form>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-box st-blue">
+        <div class="stat-val">{{ stats.total_days|default:"0" }}</div>
+        <div class="stat-lbl">TỔNG NGÀY LÀM</div>
+    </div>
+    <div class="stat-box st-green">
+        <div class="stat-val">{{ stats.total_hours|default:"0.0" }}</div>
+        <div class="stat-lbl">TỔNG GIỜ CÔNG</div>
+    </div>
+    <div class="stat-box st-orange">
+        <div class="stat-val">{{ stats.late_days|default:"0" }}</div>
+        <div class="stat-lbl">SỐ LẦN ĐI MUỘN</div>
+    </div>
+    <div class="stat-box st-red">
+        <div class="stat-val">{{ stats.missing_days|default:"0" }}</div>
+        <div class="stat-lbl">THIẾU DỮ LIỆU</div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="tc-header">
+        <span class="material-symbols-outlined">calendar_month</span>
+        Chi tiết chấm công tháng {{ selected_month|date:"m/Y"|default:"này" }}
+    </div>
+
+    <div class="table-wrapper">
+        <table class="day-table">
+            <thead>
+                <tr>
+                    <th>Ngày làm</th>
+                    <th>Giờ vào</th>
+                    <th>Giờ ra</th>
+                    <th>Đi muộn (phút)</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>
+                        <div class="shift-name">{{ r.shift_name|default:"Ca làm việc" }}</div>
+                        <div class="day-cell-date">{{ r.date|date:"d/m/Y" }}</div>
+                        <div class="day-cell-dow {% if r.date|date:'w' == '0' %}cn{% endif %}">
+                            {{ r.date|date:"l" }} </div>
+                    </td>
+                    <td class="time-text">{{ r.in_time|time:"H:i"|default:"---" }}</td>
+                    <td class="time-text">{{ r.out_time|time:"H:i"|default:"---" }}</td>
+                    <td class="late-text">
+                        {% if r.late_minutes > 0 %}{{ r.late_minutes }}{% else %}--{% endif %}
+                    </td>
+                    <td>
+                        {% if not r.in_time or not r.out_time %}
+                            <span class="status-text status-missing">Thiếu dữ liệu</span>
+                        {% elif r.late_minutes > 0 %}
+                            <span class="status-text status-late">Muộn giờ</span>
+                        {% else %}
+                            <span class="status-text status-ok">Đúng giờ</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">
+                        <div class="no-data">
+                            <span class="material-symbols-outlined" style="font-size: 48px; opacity: 0.3;">inbox</span>
+                            Bạn không có ca làm việc nào trong tháng này.
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

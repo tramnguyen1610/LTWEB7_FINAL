@@ -1,0 +1,271 @@
+.register-schedule-page {
+    height: calc(100vh - 88px);
+    padding: 22px;
+    overflow: hidden;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.info-banner {
+    background: #fff;
+    border: 1px solid #eadbd8;
+    border-radius: 12px;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(139, 26, 43, 0.04);
+}
+
+.info-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #9f1830;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.info-banner span {
+    font-size: 13px;
+    color: #7c1b2d;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.register-card {
+    background: #fff;
+    border: 1px solid #eadbd8;
+    border-radius: 18px;
+    padding: 22px 26px;
+    height: calc(100% - 58px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(139, 26, 43, 0.07);
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 14px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.field input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1.5px solid #eadbd8;
+    border-radius: 9px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    color: #111827;
+    outline: none;
+}
+
+.field input:focus {
+    border-color: #9f1830;
+}
+
+.field input:read-only {
+    background: #fff8f6;
+    color: #6b5d5a;
+}
+
+.divider {
+    border: none;
+    border-top: 1.5px solid #eadbd8;
+    margin-bottom: 14px;
+}
+
+.shift-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+    min-height: 0;
+}
+
+.shift-scroll::-webkit-scrollbar {
+    width: 7px;
+}
+
+.shift-scroll::-webkit-scrollbar-track {
+    background: #f3e7e5;
+    border-radius: 20px;
+}
+
+.shift-scroll::-webkit-scrollbar-thumb {
+    background: #cfa7a2;
+    border-radius: 20px;
+}
+
+.day-group {
+    background: #fffafa;
+    border: 1px solid #eadbd8;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+
+.day-group:hover {
+    border-color: #9f1830;
+    background: #fff7f7;
+}
+
+.day-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.day-header input {
+    width: 17px;
+    height: 17px;
+    accent-color: #9f1830;
+}
+
+.day-header label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #111827;
+    cursor: pointer;
+}
+
+.day-header span {
+    background: #9f1830;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+}
+
+.shift-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding-left: 28px;
+}
+
+.shift-item {
+    background: #fff;
+    border: 1.5px solid #eadbd8;
+    border-radius: 13px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.shift-item:hover {
+    border-color: #9f1830;
+    background: #fffafa;
+}
+
+.shift-item.active {
+    background: #fff7f7;
+    border-color: #9f1830;
+    box-shadow: 0 2px 8px rgba(139, 26, 43, 0.12);
+}
+
+.shift-item input {
+    width: 16px;
+    height: 16px;
+    accent-color: #9f1830;
+    cursor: pointer;
+}
+
+.shift-item b {
+    display: block;
+    font-size: 13px;
+    color: #111827;
+    margin-bottom: 3px;
+}
+
+.shift-item small {
+    font-size: 11px;
+    color: #6b5d5a;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid #eadbd8;
+}
+
+.btn-primary,
+.btn-secondary {
+    border: none;
+    border-radius: 9px;
+    height: 40px;
+    padding: 0 22px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #9f1830;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #861528;
+}
+
+.btn-secondary {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.btn-secondary:hover {
+    background: #d1d5db;
+}
+
+@media (max-width: 1000px) {
+    .register-schedule-page {
+        height: auto;
+        overflow: visible;
+    }
+
+    .register-card {
+        height: auto;
+    }
+
+    .info-grid,
+    .shift-row {
+        grid-template-columns: 1fr;
+    }
+
+    .shift-scroll {
+        max-height: 520px;
+    }
+}

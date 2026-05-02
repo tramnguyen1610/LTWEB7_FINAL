@@ -1,0 +1,188 @@
+/* static/css/salary/ket_qua_tinh_luong.css */
+
+/* Khóa cuộn ngoài */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden !important;
+}
+
+/* Khung ngoài trang lương */
+.content {
+    height: calc(100vh - 90px) !important;
+    max-height: calc(100vh - 90px) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Card chính */
+.result-wrapper {
+    height: 100% !important;
+    max-height: 100% !important;
+    background: var(--surface-lowest);
+    border: 1px solid var(--surface-high);
+    border-radius: 20px;
+    padding: 24px 28px 0 28px;
+    box-shadow: 0 4px 20px rgba(139,26,43,.04);
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+/* Tiêu đề cố định */
+.result-title {
+    flex-shrink: 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-container);
+    margin-bottom: 0.25rem;
+}
+
+.result-sub {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    border-left: 3px solid var(--primary-container);
+    padding-left: 12px;
+}
+
+.badge-period {
+    background: var(--primary-container);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-left: 12px;
+    vertical-align: middle;
+}
+
+/* Vùng bảng cuộn */
+.table-responsive {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--surface-high);
+    margin-bottom: 0 !important;
+}
+
+/* Bảng */
+.salary-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    font-size: 0.9rem;
+}
+
+.salary-table thead th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 50 !important;
+    background: var(--sidebar-soft) !important;
+    padding: 14px 12px;
+    font-weight: 700;
+    color: #fff;
+    text-align: left;
+}
+
+.salary-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--surface-high);
+    background: #fff;
+    color: var(--text);
+}
+
+.salary-table tbody tr:hover td {
+    background: var(--surface-low);
+}
+
+/* Dòng tổng cộng đứng dưới bảng */
+.salary-table tfoot td {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 50 !important;
+    background: var(--surface-highest) !important;
+    font-weight: 800;
+    border-top: 2px solid var(--outline);
+    padding: 14px 12px;
+    color: var(--text);
+}
+
+/* Nút cố định dưới */
+.btn-group {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 16px !important;
+    background: var(--surface-lowest) !important;
+    border-top: 1px solid var(--surface-high) !important;
+    padding: 16px 24px !important;
+    margin: 0 -28px !important;
+    z-index: 100 !important;
+}
+
+.btn-primary, .btn-secondary {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 28px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary-container);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(105,0,24,.15);
+}
+
+.btn-secondary {
+    background: var(--surface-high);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: var(--outline);
+    transform: translateY(-1px);
+}
+
+/* Scrollbar */
+.table-responsive::-webkit-scrollbar { width: 8px; height: 8px; }
+.table-responsive::-webkit-scrollbar-track { background: transparent; }
+.table-responsive::-webkit-scrollbar-thumb { background: var(--primary-soft-2); border-radius: 999px; }
+.table-responsive::-webkit-scrollbar-thumb:hover { background: var(--primary-container); }
+
+/* Toast */
+.custom-toast {
+    position: fixed; top: 100px; right: -400px;
+    background: white; border-left: 6px solid var(--success);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15); padding: 16px 24px;
+    border-radius: 10px; display: flex; align-items: center; gap: 15px;
+    z-index: 999999; transition: right 0.4s ease-in-out; width: 320px;
+}
+.custom-toast.show { right: 30px; }
+.custom-toast.error { border-left-color: var(--danger); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .content { height: calc(100vh - 80px) !important; max-height: calc(100vh - 80px) !important; }
+    .result-wrapper { padding: 18px 18px 0 18px; border-radius: 16px; }
+    .result-title { font-size: 1.35rem; }
+    .badge-period { margin-left: 0; margin-top: 8px; }
+    .btn-group { margin: 0 -18px !important; flex-direction: column-reverse; }
+    .btn-primary, .btn-secondary { width: 100%; }
+}

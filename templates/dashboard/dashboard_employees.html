@@ -1,0 +1,84 @@
+{% extends "base/base_employees.html" %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    /* Welcome Header giống bên Manager */
+    .welcome-banner {
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        border: 1px solid #eee;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(139,26,43,0.02);
+    }
+    .welcome-text h2 { color: #333; margin: 0 0 5px 0; font-size: 24px; font-weight: 800; }
+    .welcome-text p { color: #666; margin: 0; font-size: 14px; }
+    .current-date-box { text-align: right; background: #fdf2f2; padding: 12px 20px; border-radius: 12px; border: 1px solid #f9e2e2; }
+    .date-val { color: #8b1a2b; font-weight: 800; font-size: 16px; display: block; }
+    .time-val { color: #666; font-size: 12px; font-weight: 600; }
+
+    /* Quick Access */
+    .emp-section-title { font-size: 16px; font-weight: 800; color: #8b1a2b; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .emp-quick-item { display: flex; justify-content: space-between; align-items: center; padding: 18px 25px; background: #fff; border: 1px solid #eee; border-radius: 16px; text-decoration: none; transition: 0.3s; margin-bottom: 15px; }
+    .emp-quick-item:hover { background: #fdf2f2; transform: translateX(5px); border-color: #8b1a2b; }
+    .emp-quick-left { display: flex; align-items: center; gap: 20px; }
+    .emp-quick-icon { color: #8b1a2b; background: #fdf2f2; width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .emp-quick-title { font-size: 15px; font-weight: 800; color: #333; margin-bottom: 2px; }
+    .emp-quick-sub { font-size: 12.5px; color: #777; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Phần Chào mừng và Ngày giờ hiện tại -->
+<div class="welcome-banner">
+    <div class="welcome-text">
+        <h2>Chào mừng trở lại, {{ display_name }}! ✨</h2>
+        <p>Chúc bạn một ngày làm việc thật hiệu quả tại Trà Sữa Bông.</p>
+    </div>
+    <div class="current-date-box">
+        <span class="date-val">{{ current_time|date:"d" }} Tháng {{ current_time|date:"m, Y" }}</span>
+        <span class="time-val">Thứ {{ current_time|date:"w" }}, {{ current_time|time:"H:i" }}</span>
+    </div>
+</div>
+
+<!-- Truy cập nhanh -->
+<h3 class="emp-section-title"><span class="material-symbols-outlined">bolt</span> Truy cập nhanh</h3>
+<div class="emp-quick-list">
+    <a href="{% url 'employees:ho_so_nv' %}" class="emp-quick-item">
+        <div class="emp-quick-left">
+            <div class="emp-quick-icon"><span class="material-symbols-outlined">badge</span></div>
+            <div class="emp-quick-text">
+                <div class="emp-quick-title">Hồ sơ nhân sự</div>
+                <div class="emp-quick-sub">Quản lý thông tin cá nhân và hợp đồng lao động</div>
+            </div>
+        </div>
+        <span class="material-symbols-outlined" style="color: #ccc;">chevron_right</span>
+    </a>
+
+    <a href="{% url 'salary:xem_luong_nv' %}" class="emp-quick-item">
+        <div class="emp-quick-left">
+            <div class="emp-quick-icon"><span class="material-symbols-outlined">payments</span></div>
+            <div class="emp-quick-text">
+                <div class="emp-quick-title">Thông tin lương</div>
+                <div class="emp-quick-sub">Xem phiếu lương chi tiết và lịch sử thu nhập hàng tháng</div>
+            </div>
+        </div>
+        <span class="material-symbols-outlined" style="color: #ccc;">chevron_right</span>
+    </a>
+
+    <a href="{% url 'dangkylichlam_nv' %}" class="emp-quick-item">
+        <div class="emp-quick-left">
+            <div class="emp-quick-icon"><span class="material-symbols-outlined">edit_calendar</span></div>
+            <div class="emp-quick-text">
+                <div class="emp-quick-title">Đăng ký lịch làm việc</div>
+                <div class="emp-quick-sub">Gửi nguyện vọng ca làm việc cho tuần tiếp theo</div>
+            </div>
+        </div>
+        <span class="material-symbols-outlined" style="color: #ccc;">chevron_right</span>
+    </a>
+</div>
+{% endblock %}

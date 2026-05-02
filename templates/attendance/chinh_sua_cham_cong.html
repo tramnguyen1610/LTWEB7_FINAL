@@ -1,0 +1,206 @@
+{% extends "base/base_manager.html" %}
+{% load static %}
+
+{% block title %}Trà Sữa Bông - Chỉnh sửa chấm công{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/attendance/chinh_sua_cham_cong.css' %}?v=1.1">
+{% endblock %}
+
+{% block content %}
+<div class="filter-card">
+    <div class="filter-card-title">🔍 Bộ lọc & Tìm kiếm dữ liệu</div>
+    <div class="toolbar-row">
+        <div class="shift-tabs" id="shiftTabs">
+            <button class="tab-btn active" onclick="setShiftTab('Tất cả', this)">Tất cả</button>
+            <button class="tab-btn" onclick="setShiftTab('Ca Sáng', this)">☀️ Ca Sáng</button>
+            <button class="tab-btn" onclick="setShiftTab('Ca Chiều', this)">⛅ Ca Chiều</button>
+            <button class="tab-btn" onclick="setShiftTab('Ca Tối', this)">🌙 Ca Tối</button>
+        </div>
+
+        <div class="search-filter-group">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Nhập mã hoặc tên nhân viên..." oninput="filterTable()">
+            </div>
+            <div class="month-select-wrap" id="monthSelectWrap">
+                <button class="month-select-btn" onclick="toggleMonthList()" id="monthSelectBtn">
+                    <span id="monthSelectLabel">-- Chọn tháng --</span><span>▾</span>
+                </button>
+                <div class="month-dropdown-list" id="monthDropdownList">
+                    <div class="month-option selected" onclick="pickMonth(0, '-- Tất cả --')">-- Tất cả --</div>
+                    <div class="month-option" onclick="pickMonth(1,'Tháng 1')">Tháng 1</div>
+                    <div class="month-option" onclick="pickMonth(2,'Tháng 2')">Tháng 2</div>
+                    <div class="month-option" onclick="pickMonth(3,'Tháng 3')">Tháng 3</div>
+                    <div class="month-option" onclick="pickMonth(4,'Tháng 4')">Tháng 4</div>
+                    <div class="month-option" onclick="pickMonth(5,'Tháng 5')">Tháng 5</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-card-wrapper">
+    <div class="table-card-title" style="margin-bottom: 10px;">📋 Danh sách chi tiết</div>
+    <div class="table-responsive">
+        <table id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>Ngày làm việc</th>
+                    <th>Thông tin nhân viên</th>
+                    <th>Ca làm</th>
+                    <th>Giờ vào</th>
+                    <th>Giờ ra</th>
+                    <th>Trạng thái</th>
+                    <th style="text-align: center;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+</div>
+
+<div class="modal-overlay" id="editModalOverlay" onclick="closeModalOutside(event, 'editModalOverlay')">
+  <div class="modal" style="width: 750px;">
+    <div class="modal-head">
+      <h3>✏️ Chỉnh sửa chấm công</h3>
+      <button class="modal-close" onclick="closeModal('editModalOverlay')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="info-summary-card">
+        <div class="info-summary-line"><span>Nhân viên:</span><strong id="mNhanVien" style="color:#8B1A2B"></strong></div>
+        <div class="info-summary-line"><span>Ngày:</span><strong id="mNgay"></strong></div>
+      </div>
+      <input type="hidden" id="mDbId">
+      <div class="form-grid-2">
+        <div class="form-column-card">
+          <div class="column-title">Thông tin hiện tại</div>
+          <div class="field-group"><label>Giờ vào</label><div class="input-style input-readonly" id="mGioVaoHT"></div></div>
+          <div class="field-group"><label>Giờ ra</label><div class="input-style input-readonly" id="mGioRaHT"></div></div>
+          <div class="field-group"><label>Tổng giờ</label><div class="input-style input-readonly" id="mTongGioHT"></div></div>
+          <div class="field-group"><label>Trạng thái</label><div class="input-style input-readonly" id="mTrangThaiHT"></div></div>
+        </div>
+        <div class="form-column-card">
+          <div class="column-title">Thông tin chỉnh sửa</div>
+          <div class="field-group"><label>Giờ vào <span style="color:#DC2626">*</span></label><input type="time" class="input-style" id="mGioVaoNew" oninput="calcHours()"></div>
+          <div class="field-group"><label>Giờ ra <span style="color:#DC2626">*</span></label><input type="time" class="input-style" id="mGioRaNew" oninput="calcHours()"></div>
+          <div class="field-group"><label>Tổng giờ</label><input type="text" class="input-style input-readonly" id="mTongGioNew" readonly></div>
+          <div class="field-group">
+            <label>Trạng thái</label>
+            <select class="input-style" id="mTrangThaiNew">
+              <option value="Tự động">Tự động tính</option>
+              <option value="Đúng giờ">Đúng giờ</option>
+              <option value="Muộn giờ">Muộn giờ</option>
+              <option value="Về sớm">Về sớm</option>
+              <option value="Vắng mặt">Vắng mặt</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <label>Lý do chỉnh sửa: <span style="color:#DC2626">*</span></label>
+        <textarea id="mLyDo" placeholder="Nhập lý do..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-huy" onclick="closeModal('editModalOverlay')">Hủy</button>
+      <button class="btn-luu" onclick="saveEdit()">Lưu thay đổi</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></div>
+    <div style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Xác nhận lưu thay đổi?</div>
+    <div style="font-size: 13.5px; color: #6B7280; margin-bottom: 20px;">Thông tin cũ sẽ được lưu vào Lịch sử chỉnh sửa.</div>
+    <div style="display: flex; gap: 10px;">
+        <button class="btn-huy" onclick="closeModal('confirmOverlay')" style="flex:1; justify-content:center;">Hủy</button>
+        <button class="btn-luu" onclick="confirmSave()" style="flex:1; justify-content:center;">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="historyOverlay" onclick="closeModalOutside(event, 'historyOverlay')">
+  <div class="modal" style="width: 580px;">
+    <div class="modal-head" style="background: #1F2937;">
+      <h3 style="color:white; margin:0;">🕐 Lịch sử chỉnh sửa</h3>
+      <button class="modal-close" onclick="closeModal('historyOverlay')">✕</button>
+    </div>
+    <div class="modal-body" style="background: #F4F6F9;">
+      <div class="h-user-card">
+        <div class="h-info-item"><span>Nhân viên</span><strong id="hNhanVien"></strong></div>
+        <div class="h-info-item"><span>Ngày làm việc</span><strong id="hNgay"></strong></div>
+      </div>
+      <div id="noHistoryMsg" style="display:none; text-align: center; padding: 40px; color: #9CA3AF;">
+         <div style="font-size: 40px; margin-bottom: 10px;">📭</div>Chưa có dữ liệu chỉnh sửa.
+      </div>
+      <div id="historyDetails">
+          <div id="hTimestamp" style="color:#3B82F6; font-weight:800; font-size:12px; margin-bottom:15px;"></div>
+          <div class="h-main-box">
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px dashed #E5E7EB;">Thông tin chỉnh sửa</div>
+            <div class="h-data-row"><label>Giờ vào</label><div class="h-val old" id="hOldIn"></div><div class="h-arrow">→</div><div class="h-val new" id="hNewIn"></div></div>
+            <div class="h-data-row"><label>Giờ ra</label><div class="h-val old" id="hOldOut"></div><div class="h-arrow">→</div><div class="h-val new" id="hNewOut"></div></div>
+            <div class="h-data-row"><label>Trạng thái</label><div class="h-val old" id="hOldStatus"></div><div class="h-arrow">→</div><div class="h-val new" id="hNewStatus"></div></div>
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1.5px solid #F3F4F6;">
+                <div style="font-size: 12.5px; font-weight: 700; color: #92400E; margin-bottom: 6px;">Lý do chỉnh sửa:</div>
+                <div class="h-reason-text" id="hReason"></div>
+            </div>
+          </div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-huy" onclick="closeModal('historyOverlay')">Quay lại</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="viewOverlay" onclick="closeModalOutside(event, 'viewOverlay')">
+  <div class="modal" style="width: 750px; max-width: 95vw;">
+    <div class="modal-head">
+        <h3 style="color:white; margin:0;">📋 Thông tin chấm công</h3>
+        <button class="modal-close" onclick="closeModal('viewOverlay')">✕</button>
+    </div>
+    <div class="modal-body" style="background: #F9FAFB;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div class="vm-card">
+                <div class="vm-card-title">👤 Thông tin nhân viên</div>
+                <div class="vm-form-group"><label>Mã nhân viên</label><div class="vm-input" id="vId"></div></div>
+                <div class="vm-form-group"><label>Họ và tên</label><div class="vm-input" id="vName"></div></div>
+                <div class="vm-form-group"><label>Vị trí</label><div class="vm-input">Pha chế</div></div>
+                <div class="vm-form-group"><label>Ca làm việc</label><div class="vm-input" id="vShift"></div></div>
+            </div>
+            <div class="vm-card">
+                <div class="vm-card-title">🕐 Thông tin chấm công</div>
+                <div class="vm-form-group"><label>Ngày làm việc</label><div class="vm-input" id="vDate"></div></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                    <div class="vm-form-group"><label>Giờ vào</label><div class="vm-input" id="vIn" style="text-align: center;"></div></div>
+                    <div class="vm-form-group"><label>Giờ ra</label><div class="vm-input" id="vOut" style="text-align: center;"></div></div>
+                    <div class="vm-form-group"><label>Tổng giờ</label><div class="vm-input" id="vHours" style="color:#DC2626; font-weight:bold; text-align: center;"></div></div>
+                </div>
+                <div class="vm-form-group"><label>Trạng thái</label><div id="vStatus"></div></div>
+                <div class="vm-form-group"><label>Giờ nghỉ trưa</label><div class="vm-input">11:00 - 11:30 (30 phút)</div></div>
+            </div>
+        </div>
+        <div class="vm-card">
+            <div class="vm-card-title">🕐 Lịch sử hoạt động</div>
+            <div class="vm-timeline">
+                <div class="vm-tl-item"><div class="vm-tl-dot"></div><div class="vm-tl-content"><div class="vm-tl-time" id="vTimeOutLine"></div><div class="vm-tl-desc" style="color:#4B5563; font-size:13px;">✔ Chấm công ra</div></div></div>
+                <div class="vm-tl-item"><div class="vm-tl-dot gray"></div><div class="vm-tl-content"><div class="vm-tl-time" id="vBreakTime"></div><div class="vm-tl-desc" style="color:#4B5563; font-size:13px;">☕ Bắt đầu nghỉ trưa</div></div></div>
+                <div class="vm-tl-item"><div class="vm-tl-dot"></div><div class="vm-tl-content"><div class="vm-tl-time" id="vTimeInLine"></div><div class="vm-tl-desc" style="color:#4B5563; font-size:13px;">✔ Chấm công vào</div></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer"><button class="btn-huy" onclick="closeModal('viewOverlay')">Đóng</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.DJANGO_DATA = {{ attendance_json|safe|default:"[]" }};
+    const CSRF_TOKEN = "{{ csrf_token }}";
+</script>
+<script src="{% static 'js/attendance/chinh_sua_cham_cong.js' %}?v=2"></script>
+{% endblock %}

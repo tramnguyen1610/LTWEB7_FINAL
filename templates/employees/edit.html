@@ -1,0 +1,232 @@
+{% extends "base/base_manager.html" %}
+{% load static %}
+
+{% block title %}Chỉnh sửa nhân viên - Trà Sữa Bông{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/employees/employee_edit.css' %}">
+<style>
+    /* Style màu cho trạng thái hoạt động trong select */
+    select[name="is_active_employee"] option[value="True"] { color: #10b981; font-weight: bold; }
+    select[name="is_active_employee"] option[value="False"] { color: #ef4444; font-weight: bold; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="toast-container"></div>
+<div class="form-container">
+  <div class="form-header">
+    <h2>📝 Chỉnh sửa hồ sơ nhân viên</h2>
+  </div>
+
+  <form method="POST" enctype="multipart/form-data" id="editEmployeeForm">
+    {% csrf_token %}
+    <div class="form-body">
+      <div class="two-columns">
+        <!-- THÔNG TIN CÁ NHÂN -->
+        <div class="info-card">
+          <div class="card-title">📋 Thông tin cá nhân</div>
+          <div class="card-body">
+            <div class="field">
+              <label>Ảnh đại diện</label>
+              <div class="avatar-edit-wrapper">
+                {% if employee.avatar %}
+                  <img src="{{ employee.avatar.url }}" class="avatar-current" id="previewImg">
+                {% else %}
+                  <div class="avatar-current" id="previewImg" style="display:flex; align-items:center; justify-content:center; background:#eee; font-size: 30px;">👤</div>
+                {% endif %}
+                <div style="flex: 1;">
+                    <input type="file" name="avatar" id="avatarInput" accept="image/*" onchange="previewImage(this)">
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+                <label>Họ và tên</label>
+                <input type="text" value="{{ employee.full_name }}" class="readonly-field" readonly>
+            </div>
+
+            <div class="field">
+              <label>Số điện thoại <span class="required">*</span></label>
+              <input type="tel" name="phone_number" id="phone" value="{{ employee.phone_number }}" required placeholder="090xxxxx">
+            </div>
+
+            <div class="field">
+              <label>Số CCCD</label>
+              <input type="text" name="citizen_id" value="{{ employee.citizen_id }}" placeholder="12 số">
+            </div>
+          </div>
+        </div>
+
+        <!-- THÔNG TIN CÔNG VIỆC & THANH TOÁN -->
+        <div class="info-card">
+          <div class="card-title">💼 Thông tin công việc & Thanh toán</div>
+          <div class="card-body">
+            <div class="field">
+                <label>Email công việc</label>
+                <input type="email" name="email" value="{{ employee.user.email }}" placeholder="example@gmail.com">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="field">
+                    <label>Ngân hàng</label>
+                    <input type="text" name="bank_name" value="{{ employee.bank_name|default:'' }}" placeholder="Ví dụ: MB Bank">
+                </div>
+                <div class="field">
+                    <label>Số tài khoản</label>
+                    <input type="text" name="bank_account" value="{{ employee.bank_account|default:'' }}" placeholder="Số tài khoản">
+                </div>
+            </div>
+
+            <div class="field">
+              <label>Vị trí <span class="required">*</span></label>
+              <select name="position" required>
+                {% for pos in positions %}
+                <option value="{{ pos.position_id }}" {% if employee.position_id == pos.position_id %}selected{% endif %}>
+                    {{ pos.position_name }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="field">
+                    <label>Tình trạng</label>
+                    <select name="status">
+                      <option value="probation" {% if employee.status == 'probation' %}selected{% endif %}>Thử việc</option>
+                      <option value="official" {% if employee.status == 'official' %}selected{% endif %}>Chính thức</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Trạng thái</label>
+                    <select name="is_active_employee">
+                      <option value="True" {% if employee.user.is_active %}selected{% endif %}>✅ Đang làm việc</option>
+                      <option value="False" {% if not employee.user.is_active %}selected{% endif %}>❌ Nghỉ việc</option>
+                    </select>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================
+           === KHU VỰC ĐÃ FIX TRÊN HTML ===
+           ========================================= -->
+      <!-- TÀI KHOẢN & BẢO MẬT -->
+      <div class="account-card">
+        <div class="account-title">🔐 Bảo mật tài khoản</div>
+        <div class="account-body">
+          <div class="field">
+            <label>Tên đăng nhập</label>
+            <input type="text" value="{{ employee.user.username }}" class="readonly-field" readonly>
+          </div>
+
+          <!-- Mật khẩu mới -->
+          <div class="field">
+            <label>Mật khẩu mới (Để trống nếu không đổi)</label>
+            <div class="password-wrapper">
+                <input type="password" name="password" id="newPassword" placeholder="Nhập mật khẩu mới">
+                <button type="button" class="toggle-pwd" onclick="togglePwd('newPassword', this)">👁️</button>
+            </div>
+          </div>
+
+          <!-- Xác nhận mật khẩu -->
+          <div class="field">
+            <label>Xác nhận mật khẩu mới</label>
+            <div class="password-wrapper">
+                <input type="password" id="confirmPassword" placeholder="Xác nhận lại mật khẩu">
+                <button type="button" class="toggle-pwd" onclick="togglePwd('confirmPassword', this)">👁️</button>
+            </div>
+            <div class="error-msg" id="errPwdMatch">⚠ Mật khẩu xác nhận không khớp</div>
+          </div>
+        </div>
+      </div>
+      <!-- ========================================= -->
+    </div>
+
+    <div class="form-actions">
+      <a href="{% url 'employees:employee_list' %}" class="btn-cancel">Hủy bỏ</a>
+      <button type="submit" class="btn-save">💾 Lưu thay đổi</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  // 1. SCRIPT LÀM ĐÈN MENU SÁNG LÊN
+  document.addEventListener('DOMContentLoaded', function() {
+    const currentPath = window.location.pathname;
+    const navItems = document.querySelectorAll('.nav-item');
+
+    navItems.forEach(item => {
+        const href = item.getAttribute('href');
+        // Nếu đường dẫn chứa 'employee' thì ép class active cho menu tương ứng
+        if (currentPath.includes('employee') && href && href.includes('employee')) {
+            item.classList.add('active');
+        }
+    });
+  });
+
+  // 2. GIỮ NGUYÊN CÁC LOGIC CŨ CỦA BẠN (CÓ SỬA LẠI ICON TOGGLE)
+  function previewImage(input) {
+    const preview = document.getElementById('previewImg');
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (preview.tagName === 'IMG') preview.src = e.target.result;
+        else preview.innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+      }
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  // Sửa logic toggle icon để giữ nguyên con mắt, chỉ đổi gạch chéo (nếu có dùng icon font)
+  // Ở đây dùng Emoji nên mình đổi icon cho rõ
+  function togglePwd(id, btn) {
+    const input = document.getElementById(id);
+    if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🔒'; // Đổi thành khóa khi hiện
+    } else {
+        input.type = 'password';
+        btn.textContent = '👁️'; // Đổi thành mắt khi ẩn
+    }
+  }
+
+  // Validation
+  document.getElementById('editEmployeeForm').addEventListener('submit', function(e) {
+    const newPwd = document.getElementById('newPassword').value;
+    const confirmPwd = document.getElementById('confirmPassword').value;
+    if (newPwd !== "" && newPwd !== confirmPwd) {
+        e.preventDefault();
+        document.getElementById('errPwdMatch').classList.add('show');
+        showToast("Mật khẩu xác nhận không khớp!", "error");
+        // Cuộn xuống chỗ lỗi
+        document.getElementById('confirmPassword').scrollIntoView({behavior: 'smooth'});
+    }
+  });
+
+  // Toast
+  function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    // Icon cho toast
+    const icon = type === 'success' ? '✅' : '❌';
+    toast.innerHTML = `<span>${icon}</span> ${message}`;
+    container.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 100);
+    // Ẩn sau 4s
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+    }, 4000);
+  }
+
+  // Django Messages
+  {% if messages %}
+    {% for message in messages %}
+        showToast("{{ message }}", "{% if message.tags == 'error' %}error{% else %}success{% endif %}");
+    {% endfor %}
+  {% endif %}
+</script>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base/base_employees.html" %}
+{% load static %}
+
+{% block title %}Thưởng & Phạt - Trà Sữa Bông{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/reward_penalty/thuong_phat_nv.css' %}?v=1.0">
+{% endblock %}
+
+{% block content %}
+<form method="GET" class="filter-card" id="monthForm">
+    <label class="filter-label">Chọn tháng tra cứu:</label>
+    <input type="month" name="month" class="month-select" value="{{ selected_month }}" onchange="document.getElementById('monthForm').submit();">
+</form>
+
+<div class="stats-grid">
+    <div class="stat-box reward">
+        <div class="icon"><span class="material-symbols-outlined">stars</span></div>
+        <div class="stat-info">
+            <div class="stat-lbl">Tổng tiền thưởng</div>
+            <div class="stat-val">+{{ total_reward }}đ</div>
+        </div>
+    </div>
+    <div class="stat-box penalty">
+        <div class="icon"><span class="material-symbols-outlined">warning</span></div>
+        <div class="stat-info">
+            <div class="stat-lbl">Tổng tiền phạt</div>
+            <div class="stat-val">-{{ total_penalty }}đ</div>
+        </div>
+    </div>
+</div>
+
+<div class="history-section">
+    <div class="hs-header">
+        <span class="material-symbols-outlined">receipt_long</span>
+        Lịch sử ghi nhận tháng {{ selected_month|date:"m/Y"|default:"này" }}
+    </div>
+    <div class="hs-body">
+        {% for r in records %}
+            <div class="history-item {% if r.type == 'reward' %}item-reward{% else %}item-penalty{% endif %}">
+                <div class="hi-left">
+                    <div class="hi-icon">
+                        <span class="material-symbols-outlined">
+                            {% if r.type == 'reward' %}military_tech{% else %}gavel{% endif %}
+                        </span>
+                    </div>
+                    <div class="hi-details">
+                        <div class="hi-reason">{{ r.reason }}</div>
+                        <div class="hi-date">
+                            <span class="material-symbols-outlined" style="font-size: 14px;">event</span>
+                            Áp dụng: {{ r.date_applied|date:"d/m/Y" }}
+                        </div>
+                    </div>
+                </div>
+                <div class="hi-right">
+                    <div class="hi-amount">
+                        {% if r.type == 'reward' %}+{% else %}-{% endif %}{{ r.amount|floatformat:0 }}đ
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="no-data">
+                <span class="material-symbols-outlined" style="font-size: 48px; opacity: 0.3;">inbox</span>
+                Bạn không có ghi nhận thưởng/phạt nào trong tháng này.
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

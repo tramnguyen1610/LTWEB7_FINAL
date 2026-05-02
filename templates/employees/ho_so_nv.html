@@ -1,0 +1,112 @@
+{% extends "base/base_employees.html" %}
+{% load static %}
+
+{% block title %}Hồ Sơ Của Tôi - Trà Sữa Bông{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/employees/ho_so_nv.css' %}">
+<style>
+    /* Thêm một chút CSS để đảm bảo ảnh hiện đẹp trong khung */
+    .main-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        overflow: hidden; /* Cắt ảnh thừa để luôn tròn */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #8b1a2b; /* Màu nền dự phòng */
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+        margin: 0 auto 20px;
+        border: 4px solid #f8f9fa;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .main-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Đảm bảo ảnh không bị méo */
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-left">
+
+        <div class="main-avatar">
+            {% if employee.avatar %}
+                <img src="{{ employee.avatar.url }}" alt="Avatar của {{ employee.full_name }}">
+            {% else %}
+                {# Nếu không có ảnh thì hiện 2 chữ cái đầu của Username như cũ #}
+                {{ request.user.username|slice:":2"|upper }}
+            {% endif %}
+        </div>
+
+        <h3>{{ employee.full_name }}</h3>
+        <div class="pl-info">
+            <div class="pl-item">
+                <span class="pl-label">Mã nhân viên</span>
+                <span class="pl-val">NV{{ employee.employee_id|stringformat:"03d" }}</span>
+            </div>
+            <div class="pl-item">
+                <span class="pl-label">Vị trí</span>
+                <span class="pl-val">{{ employee.position.position_name }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-right">
+        <!-- Phần 1: Thông tin cá nhân -->
+        <div class="pr-section">
+            <div class="pr-title">
+                <span class="material-symbols-outlined">person</span> Thông tin cá nhân
+            </div>
+            <div class="info-grid">
+                <div class="field"><label>Họ và tên</label><p>{{ employee.full_name }}</p></div>
+                <div class="field"><label>Số điện thoại</label><p>{{ employee.phone_number }}</p></div>
+                <div class="field"><label>Số CCCD</label><p>{{ employee.citizen_id }}</p></div>
+                <div class="field"><label>Ngày sinh</label><p>{{ employee.date_of_birth|date:"d/m/Y" }}</p></div>
+                <div class="field">
+                    <label>Giới tính</label>
+                    <p>{% if employee.gender == 'M' %}Nam{% elif employee.gender == 'F' %}Nữ{% else %}Khác{% endif %}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phần 2: Thông tin tài chính -->
+        <div class="pr-section">
+            <div class="pr-title">
+                <span class="material-symbols-outlined">account_balance</span> Thông tin ngân hàng
+            </div>
+            <div class="info-grid">
+                <div class="field"><label>Tên ngân hàng</label><p>{{ employee.bank_name|upper|default:"Chưa cập nhật" }}</p></div>
+                <div class="field"><label>Số tài khoản</label><p>{{ employee.bank_account|default:"Chưa cập nhật" }}</p></div>
+            </div>
+        </div>
+
+        <!-- Phần 3: Tài khoản hệ thống -->
+        <div class="pr-section">
+            <div class="pr-title">
+                <span class="material-symbols-outlined">settings</span> Tài khoản hệ thống
+            </div>
+            <div class="account-box">
+                <div class="field">
+                    <label>Tên tài khoản</label>
+                    <div class="account-display-field">
+                        {{ employee.user.username }}
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Email</label>
+                    <div class="account-display-field">
+                        {{ employee.user.email|default:"Chưa cập nhật" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+/* static/css/attendance/chamcong_nv.css */
+
+/* Profile Block */
+.profile-block {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #fff; padding: 20px 24px; border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(139,26,43,0.03); border: 1px solid var(--surface-high);
+    margin-bottom: 24px;
+}
+.emp-info { display: flex; align-items: center; gap: 16px; }
+.emp-avatar {
+    font-size: 24px; background: var(--surface-highest); width: 60px; height: 60px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: var(--text-muted); font-weight: 800;
+}
+.emp-details h2 { font-size: 18px; color: var(--primary-container); font-weight: 800; margin-bottom: 4px;}
+.emp-details p { font-size: 13.5px; color: var(--text-muted); font-weight: 600;}
+
+.month-selector { display: flex; align-items: center; gap: 12px; }
+.month-selector label { font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+.custom-select {
+    padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--outline);
+    font-family: inherit; font-size: 14px; color: var(--text-dark); font-weight: 700;
+    outline: none; cursor: pointer; background: #fff; min-width: 150px; transition: 0.2s;
+}
+.custom-select:focus { border-color: var(--primary-container); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+/* Stats Grid */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 24px;}
+.stat-box {
+    background: #fff; border-radius: 16px; padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column;
+    border: 1px solid var(--surface-high); border-left: 5px solid var(--primary-container);
+}
+.stat-box.st-blue { border-left-color: #2563EB; }
+.stat-box.st-green { border-left-color: #059669; }
+.stat-box.st-orange { border-left-color: #D97706; }
+.stat-box.st-red { border-left-color: #DC2626; }
+
+.stat-val { font-size: 28px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; line-height: 1;}
+.stat-lbl { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;}
+
+/* Table Card */
+.table-card {
+    background: #fff; border-radius: 16px; padding: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid var(--surface-high);
+}
+.tc-header { font-size: 16px; font-weight: 800; color: var(--primary-container); margin-bottom: 20px; display: flex; align-items: center; gap: 8px;}
+
+.table-wrapper { overflow-x: auto; border: 1px solid var(--surface-high); border-radius: 12px; }
+.day-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; min-width: 700px; }
+.day-table thead tr { background: var(--primary-container); }
+.day-table thead th { padding: 14px 16px; font-weight: 700; font-size: 13px; color: #fff; white-space: nowrap; }
+.day-table tbody tr { border-bottom: 1px solid var(--surface-high); transition: 0.2s; }
+.day-table tbody tr:hover { background: var(--surface-lowest); }
+.day-table tbody tr:last-child { border-bottom: none; }
+.day-table tbody td { padding: 14px 16px; vertical-align: middle; color: var(--text-dark); }
+
+.day-cell-date { font-weight: 800; color: var(--text-dark); }
+.day-cell-dow { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
+.day-cell-dow.cn { color: #DC2626; font-weight: 800; }
+
+.shift-name { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--primary-container); background: var(--primary-soft); padding: 4px 10px; border-radius: 6px; margin-bottom: 6px; }
+.time-text { font-weight: 800; color: var(--text-dark); font-size: 14.5px;}
+.late-text { font-weight: 800; color: #D97706; }
+
+.status-text { font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 8px; display: inline-block; }
+.status-missing { color: #DC2626; background: #FEE2E2; }
+.status-late { color: #D97706; background: #FEF3C7; }
+.status-ok { color: #059669; background: #D1FAE5; }
+
+.no-data { text-align: center; padding: 60px; color: var(--text-muted); font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 10px;}
+
+@media (max-width: 1024px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .profile-block { flex-direction: column; align-items: flex-start; gap: 20px; }
+}

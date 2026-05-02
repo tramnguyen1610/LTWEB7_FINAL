@@ -1,0 +1,101 @@
+{% extends "base/base_employees.html" %}
+{% load static %}
+
+{% block title %}Xem lịch làm việc - Trà Sữa Bông{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/schedule/xemlichlamnv.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="employee-schedule-page">
+
+    <div class="filter-box">
+        <form method="get">
+            <label for="week">Tuần làm việc:</label>
+            <input type="date" id="week" name="date" value="{{ selected_date }}">
+            <button type="submit" class="btn-primary">🔍 Xem lịch</button>
+        </form>
+    </div>
+
+    <div class="schedule-card">
+        <div class="schedule-card-header">
+            📅 LỊCH LÀM VIỆC CHI TIẾT
+        </div>
+
+        <div class="schedule-card-body">
+            <div class="profile-mini">
+                <div class="profile-mini-top">
+                    <div class="avatar-text">
+                        {{ employee.full_name|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <h3>{{ employee.full_name }}</h3>
+                        <p>Mã NV: <strong>NV{{ employee.employee_id|stringformat:"03d" }}</strong></p>
+                        <p>Vị trí: <strong>{{ employee.position.position_name }}</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                📊 Thống kê tuần: <span>{{ week_range }}</span>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-box">
+                    <div class="stat-label">Số ngày làm</div>
+                    <div class="stat-value">{{ total_work_days }}</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-label">Tổng giờ</div>
+                    <div class="stat-value">{{ total_hours }}h</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-label">Trạng thái</div>
+                    <div class="stat-value" style="font-size: 16px;">{{ overall_status }}</div>
+                </div>
+            </div>
+
+            <div class="section-title">📋 Danh sách ca làm</div>
+
+            <div class="schedule-list">
+                {% for item in schedule_list %}
+                    <div class="schedule-item {% if item.is_off %}off{% endif %}">
+                        <div class="day-badge {% if item.is_off %}day-off{% endif %}">
+                            <span class="day-name">{{ item.day_name }}</span>
+                            <span class="day-num">{{ item.day_number }}</span>
+                        </div>
+
+                        <div class="shift-info">
+                            {% if item.is_off %}
+                                <div class="shift-time" style="color: #9CA3AF;">Nghỉ</div>
+                                <div class="shift-role">Không có ca làm</div>
+                            {% else %}
+                                <div class="shift-time">{{ item.shift_name }}: {{ item.start_time|time:"H:i" }} - {{ item.end_time|time:"H:i" }}</div>
+                                <div class="shift-role">Vị trí: {{ item.position_name }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="shift-status">
+                            {% if item.approval_status == "APPROVED" %}
+                                <span class="status-approved">Đã duyệt</span>
+                            {% elif item.approval_status == "PENDING" %}
+                                <span class="status-pending">Chờ duyệt</span>
+                            {% elif item.approval_status == "REJECTED" %}
+                                <span class="status-rejected">Từ chối</span>
+                            {% else %}
+                                <span style="color: #9CA3AF; font-weight: 800;">Nghỉ</span>
+                            {% endif %}
+                        </div>
+                    </div> {% empty %}
+                    <div class="stat-box" style="grid-column: 1/-1;">
+                        <p style="color: #6b5d5a;">Chưa có lịch làm việc trong tuần này.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

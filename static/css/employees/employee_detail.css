@@ -1,0 +1,92 @@
+:root {
+  --primary: #8b1a2b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --bg-light: #f8fafc;
+  --border: #e2e8f0;
+}
+
+/* CARD CHÍNH */
+.profile-card {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+    min-height: 600px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    margin-top: 20px;
+}
+
+.btn-close {
+    position: absolute; top: 15px; right: 15px;
+    background: var(--bg-light); border: none; border-radius: 50%;
+    width: 32px; height: 32px; cursor: pointer; transition: 0.2s;
+    font-weight: bold; color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+}
+.btn-close:hover { background: #fee2e2; color: var(--danger); }
+
+/* PANEL TRÁI */
+.left-panel {
+    background: white; padding: 40px 20px;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+
+.emp-avatar {
+    width: 150px; height: 150px; border-radius: 50%; overflow: hidden;
+    background: var(--bg-light); border: 4px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 20px;
+}
+.emp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.emp-name { font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 5px; }
+.emp-id-badge {
+    background: var(--bg-light); color: var(--text-muted);
+    padding: 5px 15px; border-radius: 20px; font-size: 13px;
+    font-weight: 700; margin-bottom: 25px; letter-spacing: 1px;
+}
+
+.emp-summary { width: 100%; display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+.summary-item { display: flex; flex-direction: column; gap: 2px; }
+.summary-item .label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+.summary-item .value { font-size: 15px; font-weight: 700; color: var(--text-main); }
+.primary-text { color: var(--primary) !important; }
+
+.btn-edit-action {
+    width: 100%; padding: 12px; border-radius: 10px;
+    border: 1.5px solid var(--border); color: var(--text-main);
+    font-weight: 700; text-decoration: none; transition: 0.3s; font-size: 14px;
+}
+.btn-edit-action:hover { border-color: var(--primary); color: var(--primary); background: #fff5f6; }
+
+/* PANEL PHẢI */
+.right-panel { padding: 40px; background: white; }
+
+.info-section { margin-bottom: 35px; }
+.section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px; border-bottom: 2px solid var(--bg-light); padding-bottom: 8px;
+}
+.section-header h3 { font-size: 16px; font-weight: 800; margin: 0; color: var(--text-main); }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.info-field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+.info-field p { font-size: 14px; font-weight: 700; margin: 0; color: #334155; }
+
+/* Box tài khoản đặc biệt */
+.account-details-box {
+    background: #1e293b; padding: 25px; border-radius: 15px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.account-details-box label { color: #94a3b8; display: block; font-size: 12px; margin-bottom: 5px; }
+.account-details-box p { color: white; font-weight: 700; margin: 0; }
+.accent-text { color: #fbbf24 !important; font-family: monospace; font-size: 16px !important; }

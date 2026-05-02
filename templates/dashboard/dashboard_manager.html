@@ -1,0 +1,141 @@
+{% extends "base/base_manager.html" %}
+{% load l10n %}
+{% load static %}
+
+{% block extra_js %}
+{{ block.super }}
+<script src="{% static 'js/datetime.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<!-- Welcome Card -->
+<div class="welcome-card">
+    <div class="welcome-content">
+        <div>
+            <h2 class="welcome-title">Quản lý Nhân sự</h2>
+            <p class="welcome-subtitle">
+                Chào mừng bạn trở lại! Hôm nay có {{ total_employees|default:"0" }} nhân viên đang trong danh sách quản lý.
+            </p>
+        </div>
+        <div class="welcome-meta">
+            <div class="meta-box">
+                <div class="meta-label">Thời gian</div>
+                <div class="meta-value" id="currentTime"></div>
+            </div>
+            <div class="meta-box">
+                <div class="meta-label">Ngày</div>
+                <div class="meta-value" id="currentDate"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stat Cards -->
+<div class="stat-cards">
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <div class="stat-icon"><span class="material-symbols-outlined">groups</span></div>
+        </div>
+        <div class="stat-label">Tổng nhân viên</div>
+        <div class="stat-row">
+            <span class="stat-value">{{ total_employees|default:"0" }}</span>
+            <span class="stat-unit">Thành viên</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <div class="stat-icon warning">
+                <span class="material-symbols-outlined">military_tech</span>
+            </div>
+        </div>
+        <div class="stat-label">Tổng thưởng</div>
+        <div class="stat-row">
+            <span class="stat-value">{{ total_reward }}</span>
+            <span class="stat-unit">đ</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <div class="stat-icon danger">
+                <span class="material-symbols-outlined">money_off</span>
+            </div>
+        </div>
+        <div class="stat-label">Tổng phạt</div>
+        <div class="stat-row">
+            <span class="stat-value">{{ total_penalty }}</span>
+            <span class="stat-unit">đ</span>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Quick Access -->
+    <div>
+        <div class="section-card">
+            <h2 class="section-title"><span class="material-symbols-outlined">bolt</span>Truy cập nhanh</h2>
+            <div class="quick-grid">
+                <a href="{% url 'attendance:chinh_sua_cham_cong' %}" class="quick-card">
+                    <div class="quick-left">
+                        <span class="quick-icon"><span class="material-symbols-outlined">edit_note</span></span>
+                        <div class="quick-text">
+                            <div class="qt-title">Chỉnh sửa</div>
+                            <div class="qt-sub">Chỉnh sửa chấm công</div>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </a>
+
+                <a href="{% url 'employees:employee_list' %}" class="quick-card">
+                    <div class="quick-left">
+                        <span class="quick-icon"><span class="material-symbols-outlined">person_add</span></span>
+                        <div class="quick-text">
+                            <div class="qt-title">Quản lý nhân viên</div>
+                            <div class="qt-sub">Xem và tạo thông tin nhân viên</div>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </a>
+
+                <a href="{% url 'xemlichlamviec' %}" class="quick-card">
+                    <div class="quick-left">
+                        <span class="quick-icon"><span class="material-symbols-outlined">calendar_month</span></span>
+                        <div class="quick-text">
+                            <div class="qt-title">Xem lịch làm việc</div>
+                            <div class="qt-sub">Kiểm tra lịch làm của nhân viên</div>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="section-card">
+        <h2 class="section-title"><span class="material-symbols-outlined">history</span>Hoạt động gần đây</h2>
+        <div class="activity-list">
+            {% for activity in recent_activities %}
+            <div class="activity-item">
+    <div class="activity-icon">
+        <span class="material-symbols-outlined">{{ activity.icon }}</span>
+    </div>
+    <div class="activity-details">
+        <p class="activity-text">
+            <strong style="text-transform: uppercase;">{{ activity.user }}</strong>
+            {{ activity.action }}
+        </p>
+    </div>
+
+    <span class="activity-tag tag-{{ activity.type_tag }}">
+        {{ activity.type_label }}
+    </span>
+</div>
+            {% empty %}
+            <p style="padding: 20px; text-align: center; color: #666;">Chưa có hoạt động nghiệp vụ nào.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

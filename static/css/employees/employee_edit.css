@@ -1,0 +1,166 @@
+:root {
+  --primary: #8b1a2b;
+  --success: #10b981;
+  --outline: #e5e7eb;
+  --surface-lowest: #ffffff;
+  --surface-low: #f9fafb;
+  --surface-high: #f3f4f6;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --danger: #ef4444;
+  --sidebar-soft: #1e293b;
+}
+
+/* Reset cơ bản */
+.form-container {
+  /* Sửa thành trừ 130px (hoặc 150px) để chừa khoảng trống cho thanh "Xin chào..." ở trên */
+  height: calc(100vh - 140px);
+
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-lowest);
+  border-radius: 16px;
+  border: 1px solid var(--surface-high);
+  margin: 20px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* THÊM BLOCK NÀY: Ép thẻ form lấp đầy khoảng trống và cấu hình flex để form-body có thể cuộn */
+.form-container form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.form-header { padding: 20px 24px; border-bottom: 1px solid var(--surface-high); flex-shrink: 0; }
+.form-header h2 { font-size: 20px; font-weight: 800; color: var(--primary); margin: 0; }
+
+/* CHỈNH SỬA BLOCK NÀY: Custom lại thanh cuộn mượt */
+.form-body { flex: 1; overflow-y: auto !important; padding: 30px; }
+.form-body::-webkit-scrollbar { width: 8px; }
+.form-body::-webkit-scrollbar-track { background: transparent; }
+.form-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 2px solid #ffffff; }
+.form-body::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Layout 2 cột thông tin trên */
+.two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+.info-card { border: 1px solid var(--outline); border-radius: 12px; overflow: hidden; background: white; }
+.card-title { background: var(--surface-low); padding: 14px 20px; font-weight: 800; font-size: 14px; border-bottom: 1px solid var(--outline); color: var(--text); }
+.card-body { padding: 25px; display: flex; flex-direction: column; gap: 18px; }
+
+/* Style chung cho Field */
+.field { display: flex; flex-direction: column; gap: 8px; position: relative; width: 100%; }
+.field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.required { color: var(--danger); }
+
+/* Style cho Input/Select */
+.field input, .field select {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1.5px solid var(--outline);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    width: 100%;
+    transition: all 0.2s;
+}
+
+.field input:focus, .field select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(139, 26, 43, 0.1); }
+.readonly-field { background: #f1f5f9 !important; color: #64748b !important; cursor: not-allowed; border-style: dashed !important; }
+
+/* Avatar Edit */
+.avatar-edit-wrapper { display: flex; align-items: center; gap: 20px; padding: 15px; background: #f8fafc; border-radius: 10px; border: 1px dashed #cbd5e1; }
+.avatar-current { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid white; box-shadow: 0 0 0 2px var(--primary); }
+
+/* =========================================
+   === FIX TRIỆT ĐỂ PHẦN TÀI KHOẢN LỆCH ===
+   ========================================= */
+
+.account-card { margin-top: 30px; border-radius: 12px; overflow: hidden; background: var(--sidebar-soft); }
+.account-title { padding: 16px 20px; color: white; font-weight: 800; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+/* THAY ĐỔI: Sử dụng Grid 3 cột để dàn ngang theo đúng thiết kế */
+.account-body {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Chia đều 3 cột */
+    gap: 24px;
+    margin: 0;
+    max-width: 100%;
+}
+
+/* Các thuộc tính khác giữ nguyên */
+.account-body .field label { color: rgba(255,255,255,0.8) !important; }
+
+.account-body .field input {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid transparent !important;
+    position: relative;
+}
+/* Wrapper riêng cho mật khẩu */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* Chừa chỗ cho con mắt */
+.password-wrapper input {
+    padding-right: 45px !important;
+}
+
+/* Con mắt - Định vị tuyệt đối CHUẨN */
+.toggle-pwd {
+    position: absolute;
+    right: 15px; /* Cách mép phải input */
+    top: 50%;
+    transform: translateY(-50%);
+    background: none !important;
+    border: none !important;
+    cursor: pointer;
+    color: #94a3b8;
+    padding: 0;
+    z-index: 10; /* Nằm trên input */
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%; /* Chiếm hết chiều cao wrapper để dễ căn giữa */
+}
+
+.toggle-pwd:hover { color: var(--primary); }
+
+/* ========================================= */
+
+/* Actions Button */
+.form-actions { padding: 20px 24px; border-top: 1px solid var(--surface-high); display: flex; justify-content: flex-end; gap: 15px; flex-shrink: 0; background: var(--surface-low); }
+.btn-cancel { padding: 12px 24px; background: white; color: var(--text); text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 14px; border: 1.5px solid var(--outline); transition: all 0.2s; }
+.btn-cancel:hover { background: var(--surface-high); border-color: #cbd5e1; }
+.btn-save { padding: 12px 30px; background: var(--success); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2); transition: all 0.2s; }
+.btn-save:hover { background: #059669; transform: translateY(-1px); }
+
+/* Toast */
+#toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+.toast { background: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 15px 30px rgba(0,0,0,0.15); margin-bottom: 15px; display: flex; align-items: center; gap: 12px; border-left: 5px solid var(--primary); transform: translateX(120%); transition: 0.3s; font-weight: 600; color: var(--text); }
+.toast.show { transform: translateX(0); }
+.toast.error { border-left-color: var(--danger); }
+
+/* Ẩn con mắt mặc định của trình duyệt (đặc biệt là trên Microsoft Edge) */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+/* Error Message */
+.error-msg { color: #fca5a5; font-size: 12px; font-weight: 600; margin-top: 5px; display: none; }
+.error-msg.show { display: block; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .two-columns { grid-template-columns: 1fr; gap: 20px; }
+    .form-body { padding: 20px; }
+    .account-body { max-width: 100%; }
+}

@@ -1,0 +1,209 @@
+/* static/css/reward_penalty/thiet_lap_thuong_phat.css */
+
+.reward-form-wrapper {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid var(--surface-high, #efe6e2);
+    overflow: hidden;
+    max-width: 950px;
+    margin: 20px auto;
+    box-shadow: 0 10px 40px rgba(139,26,43,0.06);
+}
+
+/* HEADER */
+.form-card-header {
+    background: var(--primary-container, #8b1a2b);
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+}
+.header-left { display: flex; align-items: center; gap: 10px; }
+.header-left h2 { font-size: 18px; font-weight: 800; margin: 0; }
+.btn-history {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.2s;
+    text-decoration: none;
+}
+.btn-history:hover { background: rgba(255,255,255,0.25); }
+
+/* KHUNG FORM CHÍNH LÀ DẠNG FLEX COLUMN (DỌC) */
+.form-card-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-card-body {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Tạo khoảng cách đều đặn giữa các hàng */
+}
+
+/* CARDS & GROUPS */
+.employee-target-card {
+    background: #FFFDF6;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1.5px solid #F5EDD8;
+    width: 100%; /* Căng dài bằng khung cha */
+    box-sizing: border-box;
+}
+.target-avatar {
+    width: 44px; height: 44px;
+    background: #E8D5B7;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary);
+}
+.target-info { flex: 1; }
+.target-info label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+.select-clean {
+    border: none; background: transparent; font-size: 14.5px; font-weight: 800;
+    color: var(--text-dark); width: 100%; outline: none; padding: 0; cursor: pointer;
+}
+
+/* Lưới 2 cột cho các hàng bên dưới */
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+/* Trải đều chiều cao nếu 1 bên cao hơn bên kia */
+.align-stretch { align-items: stretch; }
+.d-flex-col { display: flex; flex-direction: column; }
+.flex-grow { flex: 1; resize: none; min-height: 100px; }
+
+/* Bỏ margin-bottom dư thừa vì đã dùng gap trong form-card-body */
+.input-group-row { margin-bottom: 0; }
+.group-label { display: block; font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+
+/* INPUTS CHUNG */
+.input-flat, .textarea-flat {
+    width: 100%; padding: 12px 16px; border-radius: 10px;
+    border: 1.5px solid var(--outline); background: #fff;
+    font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text-dark);
+    transition: 0.2s; outline: none; box-sizing: border-box;
+}
+.input-flat:focus, .textarea-flat:focus { border-color: var(--primary-container); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+/* TOGGLE GROUP */
+.type-toggle-group {
+    display: flex;
+    background: #F5F5F5;
+    padding: 6px;
+    border-radius: 12px;
+    gap: 6px;
+}
+
+.type-btn {
+    flex: 1;
+    border: none;
+    padding: 10px 4px; /* Thu gọn padding 2 bên một chút */
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    transition: 0.2s;
+
+    /* 3 DÒNG QUAN TRỌNG NHẤT ĐỂ ÉP CHỮ NẰM NGANG VÀ CÂN ĐỐI */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Chỉnh lại icon cho vừa vặn với dòng chữ */
+.type-btn .material-symbols-outlined {
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+}
+
+.type-btn.active[data-value="reward"] {
+    background: #E9D087;
+    color: #492A04;
+    box-shadow: 0 2px 8px rgba(233,208,135,0.3);
+}
+.type-btn.active[data-value="penalty"] {
+    background: var(--danger-soft);
+    color: var(--danger);
+    box-shadow: 0 2px 8px rgba(255,218,214,0.5);
+}
+/* KHU VỰC SỐ TIỀN & QUICK SELECT */
+.amount-input-box {
+    position: relative;
+    width: 100%;
+}
+.amount-text {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: var(--primary) !important;
+    padding-right: 50px !important;
+    height: 48px;
+    text-align: right;
+}
+.amount-input-box .unit {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Đưa 3 nút chọn nhanh dàn ngang */
+.quick-amounts-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+.quick-amounts-row .q-btn {
+    flex: 1;
+    padding: 10px 8px; border: 1.5px solid var(--outline); border-radius: 8px;
+    font-size: 13px; font-weight: 800; text-align: center; cursor: pointer;
+    background: #fff; transition: 0.2s; color: var(--text-dark);
+}
+.quick-amounts-row .q-btn:hover { border-color: var(--primary-container); color: var(--primary-container); background: #FFFDF6; }
+.quick-amounts-row .q-btn.selected { background: var(--primary-container); color: white; border-color: var(--primary-container); }
+
+/* FOOTER NÚT BẤM DÍNH ĐÁY */
+.form-card-footer {
+    background: #F9FAFB;
+    padding: 20px 32px;
+    display: flex; justify-content: flex-end; gap: 16px;
+    border-top: 1px solid var(--outline);
+}
+.btn-submit {
+    background: var(--primary-container); color: white; border: none;
+    padding: 12px 30px; border-radius: 10px; font-weight: 800; font-family: inherit; font-size: 14px;
+    cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s;
+}
+.btn-submit:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(139,26,43,0.25); }
+
+.btn-cancel {
+    background: #fff; border: 1.5px solid var(--outline); color: var(--text-dark);
+    padding: 12px 30px; border-radius: 10px; font-weight: 700; font-family: inherit; font-size: 14px;
+    cursor: pointer; transition: 0.2s;
+}
+.btn-cancel:hover { background: #F3F4F6; }

@@ -1,0 +1,108 @@
+﻿{% extends "base/base_manager.html" %}
+{% load static %}
+
+{% block title %}Danh sách Thưởng/Phạt - Trà Sữa Bông{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/reward_penalty/xem_thong_tin.css' %}?v=2.0">
+{% endblock %}
+
+{% block content %}
+<div class="content-area">
+    <div class="search-card">
+        <form method="GET" action="{% url 'reward_penalty:reward_list' %}" id="filterForm" style="display: flex; flex-direction: column; gap: 16px; width: 100%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <div style="position: relative; flex: 1; min-width: 300px;">
+                    <input type="text" name="q" placeholder="Tìm tên hoặc mã nhân viên..."
+                           value="{{ request.GET.q|default:'' }}"
+                           style="width: 100%; padding: 11px 40px 11px 16px; border-radius: 10px; border: 1.5px solid var(--primary-soft); outline: none;">
+                    <span class="material-symbols-outlined" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--primary);">search</span>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);">Tháng:</span>
+                    <input type="month" name="month" value="{{ request.GET.month|default:'' }}" onchange="this.form.submit()"
+                           style="padding: 10px; border-radius: 8px; border: 1.5px solid var(--primary-soft); font-family: inherit;">
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; background: var(--surface-high); padding: 4px; border-radius: 10px; gap: 4px;">
+                    <input type="hidden" name="type" id="type_input" value="{{ request.GET.type|default:'' }}">
+                    <button type="button" class="tab-btn {% if not request.GET.type %}active{% endif %}" onclick="setTypeFilter('', this)" style="padding: 6px 16px; border-radius: 7px; border: none; cursor: pointer; font-weight: 600; transition: 0.2s;">Tất cả</button>
+                    <button type="button" class="tab-btn {% if request.GET.type == 'reward' %}active{% endif %}" onclick="setTypeFilter('reward', this)" style="padding: 6px 16px; border-radius: 7px; border: none; cursor: pointer; font-weight: 600; transition: 0.2s;">🌟 Thưởng</button>
+                    <button type="button" class="tab-btn {% if request.GET.type == 'penalty' %}active{% endif %}" onclick="setTypeFilter('penalty', this)" style="padding: 6px 16px; border-radius: 7px; border: none; cursor: pointer; font-weight: 600; transition: 0.2s;">⚠️ Phạt</button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <div class="table-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+            <div style="font-size: 16px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+                <span class="material-symbols-outlined">history_edu</span>
+                Lịch sử Thưởng/Phạt
+            </div>
+            <a href="{% url 'reward_penalty:reward_create' %}" class="btn-primary" style="padding: 10px 20px; border-radius: 10px; background: var(--primary); color: white; display: flex; align-items: center; gap: 8px; font-weight: 700;">
+                <span class="material-symbols-outlined">add_circle</span> Thêm mới
+            </a>
+        </div>
+
+        <div class="employee-table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nhân viên</th>
+                        <th>Loại hình</th>
+                        <th>Số tiền</th>
+                        <th>Ngày áp dụng</th>
+                        <th>Lý do ghi nhận</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in history %}
+                    <tr>
+                        <td>
+                            <div style="font-weight: 800; color: var(--text);">{{ item.employee.full_name }}</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">NV{{ item.employee.employee_id|stringformat:"03d" }}</div>
+                        </td>
+                        <td>
+                            {% if item.type == 'reward' %}
+                                <span class="badge badge-thuong">Thưởng</span>
+                            {% else %}
+                                <span class="badge badge-phat">Phạt</span>
+                            {% endif %}
+                        </td>
+                        <td style="font-weight: 800; color: {% if item.type == 'reward' %}#059669{% else %}#B91C1C{% endif %};">
+                            {% if item.type == 'reward' %}+{% else %}-{% endif %}{{ item.amount }}đ
+                        </td>
+                        <td style="font-weight: 600;">  {{ item.date_applied|date:"d/m/Y" }}</td>
+
+                        <td style="font-weight: 600; color: var(--text-dark);">  {{ item.reason }}</td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 60px; color: var(--text-muted);">
+                            <span class="material-symbols-outlined" style="font-size: 48px; opacity: 0.2; display: block; margin-bottom: 10px;">inbox</span>
+                            Không tìm thấy dữ liệu phù hợp.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Hàm xử lý chọn Tab lọc
+    function setTypeFilter(value, element) {
+        document.getElementById('type_input').value = value;
+        document.getElementById('filterForm').submit();
+    }
+</script>
+{% endblock %}

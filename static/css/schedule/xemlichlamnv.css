@@ -1,0 +1,358 @@
+/* =========================================
+   XEM LỊCH LÀM NHÂN VIÊN
+========================================= */
+
+.employee-schedule-page {
+    padding: 10px 0 20px;
+    width: 100%;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+/* ── FILTER BOX ── */
+.filter-box {
+    background: #fff;
+    border: 1px solid #eadbd8;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 16px rgba(139, 26, 43, 0.04);
+}
+
+.filter-box form {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.filter-box label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.filter-box input[type="date"] {
+    border: 1.5px solid #eadbd8;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-weight: 700;
+    outline: none;
+    background: #fff;
+}
+
+.filter-box input[type="date"]:focus {
+    border-color: #9f1830;
+}
+
+/* ── CARD CHÍNH ── */
+.schedule-card {
+    background: #fff;
+    border-radius: 18px;
+    border: 1px solid #eadbd8;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(139, 26, 43, 0.07);
+}
+
+.schedule-card-header {
+    background: #9f1830;
+    color: #fff;
+    text-align: center;
+    padding: 17px 20px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+.schedule-card-body {
+    padding: 26px 30px;
+}
+
+/* ── PROFILE MINI ── */
+.profile-mini {
+    border: 1px solid #eadbd8;
+    border-radius: 15px;
+    padding: 20px 24px;
+    background: #fff;
+    margin-bottom: 22px;
+}
+
+.profile-mini-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatar-text {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #eadfdc;
+    color: #7c1b2d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.profile-mini h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.profile-mini p {
+    margin: 4px 0 0;
+    color: #6b5d5a;
+    font-size: 14px;
+}
+
+/* ── STAT ROW ── */
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-box {
+    background: #fff;
+    border: 1px solid #eadbd8;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+}
+
+.stat-label {
+    color: #756866;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    color: #9f1830;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #111827;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 22px 0 16px;
+}
+
+.section-title span {
+    font-size: 13px;
+    color: #6b5d5a;
+    font-weight: 600;
+}
+
+/* ── SCHEDULE LIST ── */
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.schedule-item {
+    width: 100%;
+    min-height: 76px;
+    background: #fff;
+    border: 1px solid #eadbd8;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.schedule-item:hover {
+    border-color: #9f1830;
+    background: #fff7f7;
+}
+
+.schedule-item.off {
+    opacity: 0.7;
+}
+
+.day-badge {
+    width: 72px;
+    min-width: 72px;
+    min-height: 76px;
+    background: #9f1830;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.day-off {
+    background: #9CA3AF;
+}
+
+.day-name {
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.day-num {
+    font-size: 24px;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.shift-info {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.shift-time {
+    font-size: 15px;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.35;
+    white-space: normal;
+}
+
+.shift-role {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #6b5d5a;
+    line-height: 1.35;
+}
+
+/* ── STATUS BADGES ── */
+.shift-status {
+    width: 155px;
+    min-width: 155px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    white-space: nowrap;
+}
+
+.status-approved,
+.status-pending,
+.status-rejected {
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.status-approved {
+    color: #059669;
+}
+
+.status-pending {
+    color: #d97706;
+}
+
+.status-rejected {
+    color: #dc2626;
+}
+
+/* ── BUTTONS ── */
+.btn-primary {
+    background: #9f1830;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-primary:hover {
+    background: #861528;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .stat-row {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-card-body {
+        padding: 22px 18px;
+    }
+
+    .schedule-item {
+        flex-direction: column;
+    }
+
+    .day-badge {
+        width: 100%;
+        min-width: 100%;
+        min-height: 42px;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .shift-status {
+        width: 100%;
+        min-width: 100%;
+        justify-content: flex-start;
+        padding: 0 20px 15px;
+    }
+}
+
+/* Ép danh sách nằm dọc (1 cột duy nhất) */
+.schedule-list {
+    display: flex;
+    flex-direction: column !important; /* Bắt buộc xếp dọc */
+    gap: 12px;
+    width: 100%;
+}
+
+/* Ép từng ca làm nằm ngang (1 dòng) */
+.schedule-item {
+    width: 100%;
+    min-height: 76px;
+    background: #fff;
+    border: 1px solid #eadbd8;
+    border-radius: 14px;
+    display: flex !important;
+    flex-direction: row !important; /* Nằm ngang như ảnh 1 */
+    align-items: stretch;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+/* Các thành phần con bên trong dòng */
+.shift-info {
+    flex: 1; /* Chiếm phần giữa */
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.shift-status {
+    width: 150px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Ép chữ Trạng thái dính sát lề phải */
+    white-space: nowrap;
+}

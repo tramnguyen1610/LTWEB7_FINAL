@@ -1,0 +1,191 @@
+{% extends "base/base_employees.html" %}
+{% load static %}
+
+{% block title %}Đăng ký lịch làm việc{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/schedule/dangkylichlam.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="register-schedule-page">
+
+    <div class="info-banner">
+        <div class="info-icon">!</div>
+        <span>Chọn các ca làm việc phù hợp với bạn. Quản lý sẽ xét duyệt sau khi bạn lưu lịch làm.</span>
+    </div>
+
+    <form method="post" class="register-card">
+        {% csrf_token %}
+
+        <div class="section-title">📋 Thông tin cá nhân</div>
+
+        <div class="info-grid">
+            <div class="field">
+                <label>Họ và tên *</label>
+                <input type="text" value="{{ employee.full_name }}" readonly>
+            </div>
+
+            <div class="field">
+                <label>Mã nhân viên *</label>
+                <input type="text" value="NV{{ employee.employee_id|stringformat:'03d' }}" readonly>
+            </div>
+
+            <div class="field">
+                <label>Ngày đăng ký</label>
+                <input type="text" value="{{ today|date:'d/m/Y H:i' }}" readonly>
+            </div>
+        </div>
+
+        <div class="section-title">📅 Chọn ca làm việc tuần tới</div>
+        <hr class="divider">
+
+        <div class="shift-scroll" id="daysList"></div>
+
+        <input type="hidden" name="selected_shifts" id="selectedShifts">
+
+        <div class="card-footer">
+            <button type="button" class="btn-secondary" onclick="resetAll()">Đặt lại</button>
+            <button type="submit" class="btn-primary" onclick="prepareSubmit()">💾 Lưu lịch làm</button>
+        </div>
+    </form>
+
+</div>
+
+<script>
+    const shifts = [
+        { key: 'morning', label: 'Ca sáng', time: '07:30 - 12:30', icon: '☀️' },
+        { key: 'afternoon', label: 'Ca chiều', time: '12:30 - 17:30', icon: '🌤' },
+        { key: 'evening', label: 'Ca tối', time: '17:30 - 22:30', icon: '🌙' }
+    ];
+
+    let days = [];
+
+    function pad(n) {
+        return String(n).padStart(2, '0');
+    }
+
+    function formatDate(date) {
+        return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+    }
+
+    function formatDateValue(date) {
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    }
+
+    function getNextWeekDays() {
+        const today = new Date();
+        const currentDay = today.getDay();
+        const mondayOffset = currentDay === 0 ? -6 : 1 - currentDay;
+
+        const thisMonday = new Date(today);
+        thisMonday.setDate(today.getDate() + mondayOffset);
+
+        const nextMonday = new Date(thisMonday);
+        nextMonday.setDate(thisMonday.getDate() + 7);
+
+        const labels = ['Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy', 'Chủ nhật'];
+
+        return labels.map((label, index) => {
+            const d = new Date(nextMonday);
+            d.setDate(nextMonday.getDate() + index);
+
+            return {
+                label: label,
+                textDate: formatDate(d),
+                valueDate: formatDateValue(d)
+            };
+        });
+    }
+
+    function buildDaysList() {
+        const container = document.getElementById('daysList');
+
+        container.innerHTML = days.map((day, dayIndex) => `
+            <div class="day-group">
+                <div class="day-header">
+                    <input type="checkbox" id="day_${dayIndex}" onchange="toggleDay(${dayIndex}, this.checked)">
+                    <label for="day_${dayIndex}">${day.label}</label>
+                    <span>${day.textDate}</span>
+                </div>
+
+                <div class="shift-row">
+                    ${shifts.map(shift => `
+                        <div class="shift-item" id="shift_${dayIndex}_${shift.key}" onclick="toggleShift(${dayIndex}, '${shift.key}')">
+                            <input
+                                type="checkbox"
+                                id="cb_${dayIndex}_${shift.key}"
+                                data-date="${day.valueDate}"
+                                data-shift="${shift.key}"
+                                onclick="event.stopPropagation(); syncShift(${dayIndex}, '${shift.key}')"
+                            >
+                            <div>
+                                <b>${shift.icon} ${shift.label}</b>
+                                <small>${shift.time}</small>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function toggleShift(dayIndex, shiftKey) {
+        const cb = document.getElementById(`cb_${dayIndex}_${shiftKey}`);
+        cb.checked = !cb.checked;
+        syncShift(dayIndex, shiftKey);
+    }
+
+    function syncShift(dayIndex, shiftKey) {
+        const cb = document.getElementById(`cb_${dayIndex}_${shiftKey}`);
+        const item = document.getElementById(`shift_${dayIndex}_${shiftKey}`);
+
+        item.classList.toggle('active', cb.checked);
+
+        const hasChecked = shifts.some(s => {
+            const c = document.getElementById(`cb_${dayIndex}_${s.key}`);
+            return c && c.checked;
+        });
+
+        document.getElementById(`day_${dayIndex}`).checked = hasChecked;
+    }
+
+    function toggleDay(dayIndex, checked) {
+        shifts.forEach(shift => {
+            const cb = document.getElementById(`cb_${dayIndex}_${shift.key}`);
+            const item = document.getElementById(`shift_${dayIndex}_${shift.key}`);
+
+            cb.checked = checked;
+            item.classList.toggle('active', checked);
+        });
+    }
+
+    function resetAll() {
+        document.querySelectorAll('.shift-item').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.checked = false;
+        });
+
+        document.getElementById('selectedShifts').value = '';
+    }
+
+    function prepareSubmit() {
+        const selected = [];
+
+        document.querySelectorAll('.shift-row input[type="checkbox"]:checked').forEach(cb => {
+            selected.push({
+                date: cb.dataset.date,
+                shift: cb.dataset.shift
+            });
+        });
+
+        document.getElementById('selectedShifts').value = JSON.stringify(selected);
+    }
+
+    days = getNextWeekDays();
+    buildDaysList();
+</script>
+{% endblock %}

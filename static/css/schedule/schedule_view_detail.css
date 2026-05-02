@@ -1,0 +1,274 @@
+/* ================= MODAL CHI TIẾT LỊCH LÀM ================= */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+.modal-detail-custom {
+    width: 580px;
+    max-width: 95vw;
+    max-height: 95vh;
+    background: #FFFFFF;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.modal-header-custom {
+    background: #8B1A2B;
+    color: #fff;
+    padding: 16px 20px;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.modal-body-custom {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+}
+
+.modal-footer-custom {
+    padding: 14px 18px;
+    border-top: 1px solid #E4D7B8;
+    text-align: right;
+    background: #F9FAFB;
+    flex-shrink: 0;
+}
+
+.btn-close-modal {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #1F2937;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-close-modal:hover {
+    background: #F9FAFB !important;
+}
+
+/* header nhân viên */
+.detail-header-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.detail-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #2C3142;
+    color: #E4B84C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.detail-emp-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1F2937;
+    line-height: 1.2;
+}
+
+.detail-emp-code {
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #8B1A2B;
+}
+
+.detail-emp-pos {
+    margin-top: 2px;
+    font-size: 14px;
+    color: #6B7280;
+}
+
+/* thống kê */
+.detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.detail-stat-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 1px solid #F1F5F9 !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.detail-stat-box strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    color: #1F2937;
+    margin-bottom: 4px;
+}
+
+.detail-stat-box span {
+    font-size: 14px;
+    color: #6B7280;
+}
+
+.detail-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1F2937;
+}
+
+/* danh sách ca - 1 cột giống ảnh mẫu */
+.detail-shift-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detail-shift-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid #F1F5F9 !important;
+}
+
+.detail-shift-item:hover {
+    background: #F8FAFC !important;
+}
+
+.detail-shift-item:last-child {
+    border-bottom: none !important;
+}
+
+.detail-shift-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-date-box {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #8B1A2B;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+    flex-shrink: 0;
+}
+
+.detail-date-box.off {
+    background: #D1D5DB;
+    color: #6B7280;
+}
+
+.detail-date-day {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.detail-date-week {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.detail-shift-info {
+    min-width: 0;
+}
+
+.detail-time-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1F2937;
+    line-height: 1.25;
+}
+
+.detail-position-text {
+    margin-top: 3px;
+    font-size: 14px;
+    color: #6B7280;
+    line-height: 1.2;
+}
+
+.detail-workdate-text {
+    display: none;
+}
+
+.detail-shift-right {
+    width: auto !important; /* Để mác tự giãn theo chữ bên trong */
+    min-width: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* --- BIẾN ICON THÀNH DẠNG VIÊN THUỐC (PILL) --- */
+
+/* Trong file schedule_view_detail.css */
+.detail-status-icon {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 5px 15px !important; /* Quan trọng: tạo độ dài cho viên thuốc */
+    border-radius: 20px !important; /* Bo tròn xịn */
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 85px; /* Đảm bảo các viên thuốc dài bằng nhau cho đẹp */
+    border: 1px solid transparent;
+}
+
+/* 🟢 Màu xanh cho Đã duyệt */
+.detail-status-approved {
+    background-color: #DCFCE7 !important;
+    color: #16A34A !important;
+    border-color: #BBF7D0 !important;
+}
+
+/* 🟡 Màu vàng cho Chờ duyệt */
+.detail-status-pending {
+    background-color: #FEF3C7 !important;
+    color: #D97706 !important;
+    border-color: #FDE68A !important;
+}
+
+/* 🔴 Màu đỏ cho Từ chối */
+.detail-status-rejected {
+    background-color: #FEE2E2 !important;
+    color: #DC2626 !important;
+    border-color: #FECACA !important;
+}

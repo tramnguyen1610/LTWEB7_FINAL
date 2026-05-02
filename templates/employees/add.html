@@ -1,0 +1,216 @@
+{% extends "base/base_manager.html" %}
+{% load static %}
+
+{% block title %}Thêm nhân viên - Trà Sữa Bông{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/employees/employee_add.css' %}">
+<style>
+    /* Giao diện Toast thông báo */
+    #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+    .toast {
+        background: #fff; padding: 15px 25px; border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: flex;
+        align-items: center; gap: 12px; margin-bottom: 10px;
+        transform: translateX(120%); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.35);
+        border-left: 6px solid #8b1a2b; font-weight: 500;
+    }
+    .toast.show { transform: translateX(0); }
+    .toast.success { border-left-color: #10b981; color: #065f46; }
+    .toast.error { border-left-color: #ef4444; color: #991b1b; }
+
+    /* Style cho con mắt ẩn/hiện mật khẩu */
+    .password-wrapper { position: relative; display: flex; align-items: center; }
+    .password-wrapper input { padding-right: 40px; width: 100%; }
+    .toggle-password { position: absolute; right: 12px; cursor: pointer; color: #6b7280; font-size: 18px; user-select: none; }
+
+    .avatar-upload-wrapper { display: flex; align-items: center; gap: 20px; padding: 10px; background: #f9fafb; border-radius: 8px; border: 1px dashed #d1d5db; }
+    .avatar-preview { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #8b1a2b; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #8b1a2b; overflow: hidden; }
+    .error-msg { color: #dc3545; font-size: 0.85em; margin-top: 4px; display: none; font-weight: 500; }
+    .error-msg.show { display: block; }
+    input.error, select.error { border: 2px solid #dc3545 !important; background-color: #fff8f8; }
+    .required { color: #dc3545; }
+    .gender-group { display: flex; gap: 20px; padding-top: 5px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="toast-container"></div>
+
+<div class="form-container">
+  <div class="form-header">
+    <h2>➕ Thêm nhân viên mới</h2>
+  </div>
+
+  <form method="POST" id="employeeForm" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="form-body">
+      <div class="two-columns">
+        <div class="info-card">
+          <div class="card-title">📋 Thông tin cá nhân</div>
+          <div class="card-body">
+            <div class="field">
+              <label>Ảnh đại diện</label>
+              <div class="avatar-upload-wrapper">
+                <div class="avatar-preview" id="previewContainer">👤</div>
+                <input type="file" name="avatar" id="avatar" accept="image/*" onchange="previewImage(this)">
+              </div>
+            </div>
+            <div class="field">
+              <label>Họ và tên <span class="required">*</span></label>
+              <input type="text" name="full_name" id="fullName" placeholder="Nhập họ và tên">
+              <div class="error-msg" id="errFullName">⚠ Vui lòng nhập họ tên</div>
+            </div>
+            <div class="field">
+              <label>Số CCCD <span class="required">*</span></label>
+              <input type="text" name="citizen_id" id="citizenId" placeholder="12 số CCCD" maxlength="12">
+              <div class="error-msg" id="errCitizenId">⚠ CCCD phải đúng 12 chữ số</div>
+            </div>
+            <div class="field">
+              <label>Ngày sinh <span class="required">*</span></label>
+              <input type="date" name="date_of_birth" id="dob">
+              <div class="error-msg" id="errDob">⚠ Nhân viên phải đủ 18 tuổi</div>
+            </div>
+            <div class="field">
+              <label>Giới tính <span class="required">*</span></label>
+              <div class="gender-group">
+                <label><input type="radio" name="gender" value="M" checked> Nam</label>
+                <label><input type="radio" name="gender" value="F"> Nữ</label>
+                <label><input type="radio" name="gender" value="O"> Khác</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="card-title">💼 Thông tin công việc</div>
+          <div class="card-body">
+            <div class="field">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" name="email" id="email" placeholder="example@gmail.com">
+                <div class="error-msg" id="errEmail">⚠ Email không hợp lệ</div>
+            </div>
+            <div class="field">
+                <label>Số điện thoại <span class="required">*</span></label>
+                <input type="tel" name="phone_number" id="phone" placeholder="0xxxxxxxxx" maxlength="10">
+                <div class="error-msg" id="errPhone">⚠ SĐT phải đúng 10 số</div>
+            </div>
+            <div class="field">
+              <label>Vị trí <span class="required">*</span></label>
+              <select name="position" id="position">
+                <option value="">-- Chọn vị trí --</option>
+                {% for pos in positions %}
+                <option value="{{ pos.position_id }}">{{ pos.position_name }}</option>
+                {% endfor %}
+              </select>
+              <div class="error-msg" id="errPosition">⚠ Vui lòng chọn vị trí</div>
+            </div>
+            <div class="field">
+              <label>Ngày vào làm</label>
+              <input type="date" name="hire_date" value="{% now 'Y-m-d' %}">
+            </div>
+            <div class="field">
+                <label>Tên ngân hàng</label>
+                <input type="text" name="bank_name" placeholder="Tên ngân hàng">
+            </div>
+            <div class="field">
+                <label>Số tài khoản</label>
+                <input type="text" name="bank_account" placeholder="Số tài khoản">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-title">👤 Tài khoản hệ thống</div>
+        <div class="account-body">
+          <div class="field">
+            <label>Tên đăng nhập <span class="required">*</span></label>
+            <input type="text" name="username" id="username">
+            <div class="error-msg" id="errUsername">⚠ Vui lòng nhập tên đăng nhập</div>
+          </div>
+          <div class="two-columns" style="gap: 20px;">
+            <div class="field">
+              <label>Mật khẩu <span class="required">*</span></label>
+              <div class="password-wrapper">
+                <input type="password" name="password" id="password" placeholder="Tối thiểu 6 ký tự">
+                <span class="toggle-password" onclick="togglePwd('password', this)">👁️</span>
+              </div>
+              <div class="error-msg" id="errPassword">⚠ Mật khẩu tối thiểu 6 ký tự</div>
+            </div>
+            <div class="field">
+              <label>Xác nhận mật khẩu <span class="required">*</span></label>
+              <div class="password-wrapper">
+                <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu">
+                <span class="toggle-password" onclick="togglePwd('confirmPassword', this)">👁️</span>
+              </div>
+              <div class="error-msg" id="errConfirm">⚠ Mật khẩu xác nhận không khớp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="{% url 'employees:employee_list' %}" class="btn-cancel">Hủy</a>
+      <button type="submit" class="btn-save" id="btnSubmit">💾 Lưu nhân viên</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<span>${type === 'success' ? '✅' : '❌'}</span> ${message}`;
+    container.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 100);
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+    }, 3500);
+  }
+
+  function togglePwd(inputId, icon) {
+    const input = document.getElementById(inputId);
+    input.type = input.type === "password" ? "text" : "password";
+    icon.textContent = input.type === "password" ? "👁️" : "🔒";
+  }
+
+  function previewImage(input) {
+    const preview = document.getElementById('previewContainer');
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (e) => { preview.innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;">`; }
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  document.getElementById('employeeForm').addEventListener('submit', function(e) {
+    let isValid = true;
+    document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+    document.querySelectorAll('input, select').forEach(el => el.classList.remove('error'));
+
+    const pwd = document.getElementById('password');
+    const cpwd = document.getElementById('confirmPassword');
+    if (pwd.value !== cpwd.value) {
+        document.getElementById('errConfirm').classList.add('show');
+        cpwd.classList.add('error');
+        isValid = false;
+    }
+
+    if (!isValid) {
+      e.preventDefault();
+      showToast("Vui lòng kiểm tra lại thông tin các ô báo đỏ!", "error");
+    }
+  });
+
+  {% if messages %}
+    {% for message in messages %}
+        showToast("{{ message }}", "{% if message.tags == 'error' %}error{% else %}success{% endif %}");
+    {% endfor %}
+  {% endif %}
+
+</script>
+{% endblock %}
